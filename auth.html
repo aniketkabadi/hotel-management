@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grandeur Hotel — Authentication</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e2c99a;
+      --gold-dark: #9a7a45;
+      --deep: #0e1520;
+      --panel: #111c2a;
+      --panel2: #162030;
+      --border: rgba(201,169,110,0.18);
+      --border-soft: rgba(255,255,255,0.06);
+      --text: #e8dfd0;
+      --text-dim: #8a9ab0;
+      --red: #e08080;
+      --green: #7ec4a0;
+      --radius: 14px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    /* ── LEFT PANEL ── */
+    .auth-left {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 3rem;
+    }
+
+    .auth-left-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 30% 40%, rgba(201,169,110,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 70% 70%, rgba(100,140,200,0.07) 0%, transparent 60%),
+        linear-gradient(160deg, #0a1119 0%, #0e1a28 50%, #0c1520 100%);
+    }
+
+    /* Decorative grid lines */
+    .auth-left-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Decorative corner ornament */
+    .auth-left-bg::after {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 400px; height: 400px;
+      border: 1px solid rgba(201,169,110,0.1);
+      border-radius: 50%;
+    }
+
+    .auth-brand {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .brand-symbol {
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      display: block;
+      animation: floatSymbol 4s ease-in-out infinite;
+    }
+
+    @keyframes floatSymbol {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .brand-tagline {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .brand-divider {
+      margin: 2rem auto;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .brand-features {
+      list-style: none;
+      text-align: left;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .brand-features li {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-features li i {
+      color: var(--gold);
+      font-size: 0.75rem;
+      width: 16px;
+    }
+
+    /* Bottom quote */
+    .auth-quote {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      width: max-content;
+      max-width: 80%;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(201,169,110,0.45);
+    }
+
+    /* ── RIGHT PANEL ── */
+    .auth-right {
+      width: 480px;
+      min-width: 480px;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5rem 3rem;
+      position: relative;
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .auth-right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ── TAB SWITCHER ── */
+    .auth-tabs {
+      display: flex;
+      background: var(--panel2);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-radius: 7px;
+      transition: var(--transition);
+    }
+
+    .auth-tab.active {
+      background: var(--gold);
+      color: var(--deep);
+      font-weight: 600;
+    }
+
+    /* ── FORMS ── */
+    .auth-form { display: none; }
+    .auth-form.active { display: block; animation: fadeUp 0.35s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .form-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-input-wrap {
+      position: relative;
+    }
+
+    .form-input-wrap i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      pointer-events: none;
+      transition: color var(--transition);
+    }
+
+    .form-input-wrap input {
+      width: 100%;
+      background: var(--panel2);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 0.78rem 1rem 0.78rem 2.6rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input-wrap input:focus {
+      border-color: rgba(201,169,110,0.5);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.08);
+    }
+
+    .form-input-wrap input:focus + i,
+    .form-input-wrap input:focus ~ i { color: var(--gold); }
+
+    .form-input-wrap input::placeholder { color: rgba(138,154,176,0.5); }
+
+    /* Eye toggle for password */
+    .eye-toggle {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 0.82rem;
+      padding: 0;
+      transition: color var(--transition);
+    }
+    .eye-toggle:hover { color: var(--gold); }
+
+    /* Inline 2-col row */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    /* Select */
+    .form-input-wrap select {
+      width: 100%;
+      background: var(--panel2);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 0.78rem 1rem 0.78rem 2.6rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      appearance: none;
+      transition: border-color var(--transition);
+      cursor: pointer;
+    }
+    .form-input-wrap select:focus {
+      border-color: rgba(201,169,110,0.5);
+    }
+    .form-input-wrap select option {
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    /* Forgot password */
+    .form-extras {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.6rem;
+      margin-top: -0.3rem;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      cursor: pointer;
+    }
+
+    .remember-me input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 14px;
+      height: 14px;
+    }
+
+    .forgot-link {
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-decoration: none;
+      transition: opacity var(--transition);
+    }
+    .forgot-link:hover { opacity: 0.7; }
+
+    /* Submit button */
+    .btn-auth {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      border: none;
+      border-radius: 9px;
+      color: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-auth::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s, opacity 0.5s;
+    }
+
+    .btn-auth:active::after {
+      width: 300px; height: 300px; opacity: 0;
+    }
+
+    .btn-auth:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(201,169,110,0.3);
+    }
+
+    .btn-auth:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-auth.loading .btn-text { opacity: 0; }
+    .btn-auth.loading .btn-spinner { opacity: 1; }
+
+    .btn-spinner {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(14,21,32,0.3);
+      border-top-color: var(--deep);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* Divider */
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.4rem 0;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    .form-divider span {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+
+    /* Social buttons */
+    .social-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+
+    .btn-social {
+      padding: 0.65rem 1rem;
+      background: var(--panel2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .btn-social:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Password strength */
+    .password-strength {
+      margin-top: 0.5rem;
+      display: none;
+    }
+    .strength-bar {
+      height: 3px;
+      background: var(--border-soft);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.3rem;
+    }
+    .strength-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.4s, background 0.4s;
+      width: 0%;
+    }
+    .strength-label {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* Terms */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+      margin-top: 0.2rem;
+    }
+    .terms-row input { margin-top: 2px; accent-color: var(--gold); }
+    .terms-row label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .terms-row a { color: var(--gold); text-decoration: none; }
+
+    /* Error / success messages */
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 1.2rem;
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .alert.show { display: flex; animation: fadeUp 0.3s ease; }
+    .alert.error { background: rgba(224,128,128,0.1); border: 1px solid rgba(224,128,128,0.3); color: var(--red); }
+    .alert.success { background: rgba(126,196,160,0.1); border: 1px solid rgba(126,196,160,0.3); color: var(--green); }
+
+    /* ── LOGGED-IN PANEL ── */
+    .auth-form.session {
+      text-align: center;
+    }
+    .session-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--deep);
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(201,169,110,0.25);
+    }
+    .session-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    .session-role {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .session-since {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+    .session-actions { display: flex; flex-direction: column; gap: 0.7rem; }
+    .btn-outline {
+      width: 100%;
+      padding: 0.8rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.04); }
+    .btn-signout {
+      width: 100%;
+      padding: 0.8rem;
+      background: rgba(224,128,128,0.08);
+      border: 1px solid rgba(224,128,128,0.2);
+      border-radius: 9px;
+      color: var(--red);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .btn-signout:hover { background: rgba(224,128,128,0.14); border-color: rgba(224,128,128,0.4); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      padding: 0.85rem 1.3rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      max-width: 320px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { background: rgba(126,196,160,0.15); border: 1px solid rgba(126,196,160,0.4); color: var(--green); }
+    .toast.error { background: rgba(224,128,128,0.15); border: 1px solid rgba(224,128,128,0.4); color: var(--red); }
+    .toast.info { background: rgba(201,169,110,0.12); border: 1px solid rgba(201,169,110,0.35); color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      body { flex-direction: column; overflow: auto; }
+      .auth-left { min-height: 260px; padding: 2.5rem 2rem; }
+      .brand-title { font-size: 2.8rem; }
+      .auth-quote { display: none; }
+      .auth-right { width: 100%; min-width: 0; padding: 2.5rem 1.8rem; border-left: none; border-top: 1px solid var(--border); }
+    }
+
+    @media (max-width: 480px) {
+      .auth-right { padding: 2rem 1.2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .social-btns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LEFT DECORATIVE PANEL ── -->
+<div class="auth-left">
+  <div class="auth-left-bg"></div>
+
+  <div class="auth-brand">
+    <span class="brand-symbol">✦</span>
+    <div class="brand-title">Grand<em>eur</em></div>
+    <div class="brand-tagline">Hotel Management System</div>
+    <div class="brand-divider"></div>
+    <ul class="brand-features">
+      <li><i class="fa-solid fa-check"></i> Real-time room availability tracking</li>
+      <li><i class="fa-solid fa-check"></i> Seamless booking & check-in flow</li>
+      <li><i class="fa-solid fa-check"></i> Guest profiles & billing history</li>
+      <li><i class="fa-solid fa-check"></i> Staff scheduling & management</li>
+      <li><i class="fa-solid fa-check"></i> Revenue analytics dashboard</li>
+    </ul>
+  </div>
+
+  <div class="auth-quote">"Where every guest becomes a story worth telling."</div>
+</div>
+
+<!-- ── RIGHT AUTH PANEL ── -->
+<div class="auth-right">
+
+  <!-- Tab switcher (hidden when logged in) -->
+  <div class="auth-tabs" id="auth-tabs">
+    <button class="auth-tab active" data-tab="login">Sign In</button>
+    <button class="auth-tab" data-tab="register">Register</button>
+  </div>
+
+  <!-- ── LOGIN FORM ── -->
+  <div class="auth-form active" id="form-login">
+    <div class="form-title">Welcome back</div>
+    <div class="form-subtitle">Sign in to access the management dashboard.</div>
+
+    <div class="alert error" id="login-error"><i class="fa-solid fa-circle-exclamation"></i><span id="login-error-msg">Invalid credentials.</span></div>
+    <div class="alert success" id="login-success"><i class="fa-solid fa-circle-check"></i><span>Signed in successfully! Redirecting…</span></div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <div class="form-input-wrap">
+        <input type="email" id="login-email" placeholder="admin@grandeur.com" autocomplete="email"/>
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="form-input-wrap">
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+        <i class="fa-solid fa-lock"></i>
+        <button class="eye-toggle" type="button" data-target="login-password"><i class="fa-regular fa-eye"></i></button>
+      </div>
+    </div>
+
+    <div class="form-extras">
+      <label class="remember-me">
+        <input type="checkbox" id="remember-me"/> Remember me
+      </label>
+      <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+    </div>
+
+    <button class="btn-auth" id="login-btn">
+      <span class="btn-text">Sign In</span>
+      <span class="btn-spinner"></span>
+    </button>
+
+    <div class="form-divider"><span>OR CONTINUE WITH</span></div>
+
+    <div class="social-btns">
+      <button class="btn-social"><i class="fa-brands fa-google"></i> Google</button>
+      <button class="btn-social"><i class="fa-brands fa-microsoft"></i> Microsoft</button>
+    </div>
+  </div>
+
+  <!-- ── FORGOT PASSWORD FORM ── -->
+  <div class="auth-form" id="form-forgot">
+    <div class="form-title">Reset password</div>
+    <div class="form-subtitle">Enter your email and we'll send a reset link.</div>
+
+    <div class="alert success" id="forgot-success"><i class="fa-solid fa-circle-check"></i><span>Reset link sent! Check your inbox.</span></div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <div class="form-input-wrap">
+        <input type="email" id="forgot-email" placeholder="you@grandeur.com"/>
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+    </div>
+
+    <button class="btn-auth" id="forgot-btn" style="margin-bottom:1rem">
+      <span class="btn-text">Send Reset Link</span>
+      <span class="btn-spinner"></span>
+    </button>
+
+    <button class="btn-outline" id="back-to-login-btn" style="margin-top:0"><i class="fa-solid fa-arrow-left"></i> Back to Sign In</button>
+  </div>
+
+  <!-- ── REGISTER FORM ── -->
+  <div class="auth-form" id="form-register">
+    <div class="form-title">Create account</div>
+    <div class="form-subtitle">Register to join the Grandeur team.</div>
+
+    <div class="alert error" id="reg-error"><i class="fa-solid fa-circle-exclamation"></i><span id="reg-error-msg">Please fill all fields.</span></div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <div class="form-input-wrap">
+          <input type="text" id="reg-fname" placeholder="Aryan"/>
+          <i class="fa-regular fa-user"></i>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <div class="form-input-wrap">
+          <input type="text" id="reg-lname" placeholder="Mehta"/>
+          <i class="fa-regular fa-user"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <div class="form-input-wrap">
+        <input type="email" id="reg-email" placeholder="you@grandeur.com"/>
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Role</label>
+      <div class="form-input-wrap">
+        <select id="reg-role">
+          <option value="">Select a role…</option>
+          <option>Super Admin</option>
+          <option>Front Desk</option>
+          <option>Housekeeping</option>
+          <option>Manager</option>
+          <option>Finance</option>
+        </select>
+        <i class="fa-solid fa-user-tie"></i>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="form-input-wrap">
+        <input type="password" id="reg-password" placeholder="Min. 8 characters"/>
+        <i class="fa-solid fa-lock"></i>
+        <button class="eye-toggle" type="button" data-target="reg-password"><i class="fa-regular fa-eye"></i></button>
+      </div>
+      <div class="password-strength" id="strength-meter">
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <div class="strength-label" id="strength-label">Too short</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Confirm Password</label>
+      <div class="form-input-wrap">
+        <input type="password" id="reg-confirm" placeholder="Repeat password"/>
+        <i class="fa-solid fa-lock"></i>
+        <button class="eye-toggle" type="button" data-target="reg-confirm"><i class="fa-regular fa-eye"></i></button>
+      </div>
+    </div>
+
+    <div class="terms-row">
+      <input type="checkbox" id="reg-terms"/>
+      <label for="reg-terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+    </div>
+
+    <button class="btn-auth" id="register-btn">
+      <span class="btn-text">Create Account</span>
+      <span class="btn-spinner"></span>
+    </button>
+  </div>
+
+  <!-- ── SESSION (LOGGED IN) ── -->
+  <div class="auth-form session" id="form-session" style="display:none">
+    <div class="session-avatar" id="session-avatar">A</div>
+    <div class="session-name" id="session-name">Admin User</div>
+    <div class="session-role" id="session-role">Super Admin</div>
+    <div class="session-since" id="session-since">Signed in just now</div>
+    <div class="session-actions">
+      <button class="btn-outline" id="goto-dashboard-btn"><i class="fa-solid fa-gauge"></i> Go to Dashboard</button>
+      <button class="btn-outline" id="switch-account-btn"><i class="fa-solid fa-user-gear"></i> Switch Account</button>
+      <button class="btn-signout" id="signout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+    </div>
+  </div>
+
+</div><!-- end auth-right -->
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── SIMPLE IN-MEMORY AUTH STORE ──
+  const DEMO_USER = { email: 'admin@grandeur.com', password: 'Admin@123', name: 'Admin User', role: 'Super Admin' };
+  let session = JSON.parse(localStorage.getItem('gh_session') || 'null');
+
+  // ── UTILS ──
+  function $(id) { return document.getElementById(id); }
+
+  function showToast(msg, type = 'info') {
+    const t = $('toast');
+    const icons = { success:'fa-circle-check', error:'fa-circle-exclamation', info:'fa-circle-info' };
+    t.innerHTML = `<i class="fa-solid ${icons[type]}"></i> ${msg}`;
+    t.className = `toast ${type} show`;
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function showAlert(id, show = true) {
+    const el = $(id);
+    el.classList.toggle('show', show);
+  }
+
+  function setLoading(btn, loading) {
+    btn.classList.toggle('loading', loading);
+    btn.disabled = loading;
+  }
+
+  function fakeDelay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // ── TABS ──
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      $(`form-${target}`).classList.add('active');
+    });
+  });
+
+  // ── EYE TOGGLES ──
+  document.querySelectorAll('.eye-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = $(btn.dataset.target);
+      const icon = btn.querySelector('i');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        inp.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    });
+  });
+
+  // ── FORGOT PASSWORD LINK ──
+  $('forgot-link').addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    $('form-forgot').classList.add('active');
+    $('auth-tabs').style.opacity = '0.4';
+    $('auth-tabs').style.pointerEvents = 'none';
+  });
+
+  $('back-to-login-btn').addEventListener('click', () => {
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    $('form-login').classList.add('active');
+    $('auth-tabs').style.opacity = '';
+    $('auth-tabs').style.pointerEvents = '';
+    showAlert('forgot-success', false);
+  });
+
+  // ── FORGOT SUBMIT ──
+  $('forgot-btn').addEventListener('click', async () => {
+    const email = $('forgot-email').value.trim();
+    if (!email || !email.includes('@')) { showToast('Enter a valid email address.', 'error'); return; }
+    setLoading($('forgot-btn'), true);
+    await fakeDelay(1400);
+    setLoading($('forgot-btn'), false);
+    showAlert('forgot-success');
+    showToast('Password reset link sent!', 'success');
+  });
+
+  // ── LOGIN ──
+  $('login-btn').addEventListener('click', async () => {
+    const email = $('login-email').value.trim();
+    const pass  = $('login-password').value;
+    showAlert('login-error', false);
+    showAlert('login-success', false);
+
+    if (!email || !pass) {
+      $('login-error-msg').textContent = 'Please enter your email and password.';
+      showAlert('login-error');
+      return;
+    }
+
+    setLoading($('login-btn'), true);
+    await fakeDelay(1200);
+    setLoading($('login-btn'), false);
+
+    // Check registered users + demo user
+    const users = JSON.parse(localStorage.getItem('gh_users') || '[]');
+    const found = users.find(u => u.email === email && u.password === pass)
+                  || (email === DEMO_USER.email && pass === DEMO_USER.password ? DEMO_USER : null);
+
+    if (!found) {
+      $('login-error-msg').textContent = 'Incorrect email or password. Try admin@grandeur.com / Admin@123';
+      showAlert('login-error');
+      return;
+    }
+
+    // Save session
+    const sess = { email: found.email, name: found.name || `${found.fname||''} ${found.lname||''}`.trim(), role: found.role, at: Date.now() };
+    if ($('remember-me').checked) localStorage.setItem('gh_session', JSON.stringify(sess));
+    session = sess;
+
+    showAlert('login-success');
+    showToast(`Welcome back, ${sess.name}!`, 'success');
+    await fakeDelay(1200);
+    showSessionPanel(sess);
+  });
+
+  // ── REGISTER ──
+  $('reg-password').addEventListener('input', function() {
+    const val = this.value;
+    const meter = $('strength-meter');
+    const fill  = $('strength-fill');
+    const label = $('strength-label');
+    if (!val) { meter.style.display = 'none'; return; }
+    meter.style.display = 'block';
+
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const levels = [
+      { w: '25%', bg: '#e08080', text: 'Weak' },
+      { w: '50%', bg: '#e0c080', text: 'Fair' },
+      { w: '75%', bg: '#a0c4a0', text: 'Good' },
+      { w: '100%', bg: '#7ec4a0', text: 'Strong' },
+    ];
+    const l = levels[score - 1] || levels[0];
+    fill.style.width = l.w;
+    fill.style.background = l.bg;
+    label.textContent = l.text;
+    label.style.color = l.bg;
+  });
+
+  $('register-btn').addEventListener('click', async () => {
+    const fname = $('reg-fname').value.trim();
+    const lname = $('reg-lname').value.trim();
+    const email = $('reg-email').value.trim();
+    const role  = $('reg-role').value;
+    const pass  = $('reg-password').value;
+    const conf  = $('reg-confirm').value;
+    const terms = $('reg-terms').checked;
+
+    showAlert('reg-error', false);
+
+    if (!fname || !lname || !email || !role || !pass) {
+      $('reg-error-msg').textContent = 'All fields are required.';
+      showAlert('reg-error'); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      $('reg-error-msg').textContent = 'Enter a valid email address.';
+      showAlert('reg-error'); return;
+    }
+    if (pass.length < 8) {
+      $('reg-error-msg').textContent = 'Password must be at least 8 characters.';
+      showAlert('reg-error'); return;
+    }
+    if (pass !== conf) {
+      $('reg-error-msg').textContent = 'Passwords do not match.';
+      showAlert('reg-error'); return;
+    }
+    if (!terms) {
+      $('reg-error-msg').textContent = 'You must agree to the Terms of Service.';
+      showAlert('reg-error'); return;
+    }
+
+    setLoading($('register-btn'), true);
+    await fakeDelay(1400);
+    setLoading($('register-btn'), false);
+
+    // Save user
+    const users = JSON.parse(localStorage.getItem('gh_users') || '[]');
+    if (users.find(u => u.email === email) || email === DEMO_USER.email) {
+      $('reg-error-msg').textContent = 'An account with this email already exists.';
+      showAlert('reg-error'); return;
+    }
+    users.push({ fname, lname, email, role, password: pass, name: `${fname} ${lname}` });
+    localStorage.setItem('gh_users', JSON.stringify(users));
+
+    showToast('Account created! You can now sign in.', 'success');
+    // Switch to login tab
+    setTimeout(() => {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-tab="login"]').classList.add('active');
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+      $('form-login').classList.add('active');
+      $('login-email').value = email;
+    }, 600);
+  });
+
+  // ── SESSION PANEL ──
+  function showSessionPanel(sess) {
+    $('auth-tabs').style.display = 'none';
+    document.querySelectorAll('.auth-form').forEach(f => { f.classList.remove('active'); f.style.display = 'none'; });
+    const sp = $('form-session');
+    sp.style.display = 'block';
+    sp.classList.add('active');
+    $('session-avatar').textContent = (sess.name || 'A')[0].toUpperCase();
+    $('session-name').textContent = sess.name;
+    $('session-role').textContent = sess.role;
+    const mins = Math.round((Date.now() - sess.at) / 60000);
+    $('session-since').textContent = mins < 1 ? 'Signed in just now' : `Signed in ${mins} min ago`;
+  }
+
+  $('signout-btn').addEventListener('click', async () => {
+    setLoading($('signout-btn'), true);
+    await fakeDelay(800);
+    localStorage.removeItem('gh_session');
+    session = null;
+    showToast('You have been signed out.', 'info');
+    setTimeout(() => location.reload(), 600);
+  });
+
+  $('goto-dashboard-btn').addEventListener('click', () => {
+    showToast('Redirecting to dashboard…', 'info');
+    setTimeout(() => { window.location.href = 'index.html'; }, 900);
+  });
+
+  $('switch-account-btn').addEventListener('click', () => {
+    localStorage.removeItem('gh_session');
+    session = null;
+    $('form-session').style.display = 'none';
+    $('form-session').classList.remove('active');
+    $('auth-tabs').style.display = 'flex';
+    document.querySelectorAll('.auth-form').forEach(f => { f.style.display = ''; });
+    $('form-login').classList.add('active');
+    showToast('Switched — please sign in again.', 'info');
+  });
+
+  // ── RESTORE SESSION ON LOAD ──
+  if (session) showSessionPanel(session);
+
+  // ── TODAY DATE ──
+  const today = new Date();
+  const formatted = today.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+</script>
+</body>
+</html>

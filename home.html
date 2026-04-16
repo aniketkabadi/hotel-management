@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grandeur Hotel — Where Luxury Meets Legacy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:       #c9a96e;
+      --gold-lt:    #e0c48a;
+      --gold-dk:    #8a6d3f;
+      --gold-glow:  rgba(201,169,110,.18);
+      --deep:       #060c14;
+      --navy:       #0a1420;
+      --card:       #0f1c2b;
+      --card2:      #132030;
+      --border:     rgba(201,169,110,.13);
+      --border-h:   rgba(201,169,110,.3);
+      --text:       #eef2f8;
+      --muted:      #7a8fa8;
+      --dim:        #3d5470;
+      --green:      #5cb88a;
+      --ease:       0.28s cubic-bezier(0.4,0,0.2,1);
+      --font-d:     'Cormorant Garamond', serif;
+      --font-b:     'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-b); background: var(--deep); color: var(--text); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999;
+      opacity: .4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: linear-gradient(180deg, rgba(6,12,20,.9) 0%, transparent 100%);
+      backdrop-filter: blur(0px);
+      transition: all .4s ease;
+    }
+    nav.scrolled {
+      background: rgba(9,16,28,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 4rem;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-symbol {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      border-radius: 9px;
+      display: grid; place-items: center;
+      font-size: 16px; color: var(--deep);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+    .nav-title {
+      font-family: var(--font-d);
+      font-size: 1.45rem; font-weight: 600;
+      color: var(--gold-lt); letter-spacing: .06em;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); font-weight: 500;
+      transition: color var(--ease);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      display: flex; gap: .9rem; align-items: center;
+    }
+    .btn-outline {
+      padding: .55rem 1.4rem;
+      border: 1px solid var(--border-h);
+      border-radius: 7px;
+      font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+      transition: all var(--ease);
+    }
+    .btn-outline:hover { background: var(--gold-glow); border-color: var(--gold); }
+    .btn-gold {
+      padding: .55rem 1.4rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      border-radius: 7px;
+      font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--deep); font-weight: 700;
+      transition: all var(--ease);
+      box-shadow: 0 0 20px rgba(201,169,110,.25);
+    }
+    .btn-gold:hover { filter: brightness(1.1); box-shadow: 0 0 32px rgba(201,169,110,.4); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,169,110,.09) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 80% 80%, rgba(30,80,160,.07) 0%, transparent 55%),
+        linear-gradient(160deg, #050b12 0%, #09162a 50%, #060d16 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,169,110,.05);
+      pointer-events: none;
+    }
+    .hr1 { width: 900px; height: 900px; bottom: -350px; right: -300px; }
+    .hr2 { width: 500px; height: 500px; top: -150px; left: -150px; }
+    .hr3 { width: 300px; height: 300px; top: 40%; left: 5%; animation: spin-slow 60s linear infinite; }
+
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      max-width: 900px; padding: 2rem;
+      animation: fade-up .9s ease both;
+    }
+    @keyframes fade-up { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-size: .64rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      margin-bottom: 1.8rem;
+      animation: fade-up .8s ease .15s both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block;
+      width: 32px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .hero-eyebrow::after { transform: rotate(180deg); }
+    .hero-h1 {
+      font-family: var(--font-d);
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 300; line-height: .95;
+      letter-spacing: .02em;
+      animation: fade-up .8s ease .25s both;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold-lt); }
+    .hero-h1 .block { display: block; }
+    .hero-rule {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      animation: fade-up .8s ease .35s both;
+    }
+    .hero-sub {
+      font-size: 1rem; color: var(--muted); font-weight: 300;
+      max-width: 540px; margin: 0 auto 2.8rem;
+      line-height: 1.75;
+      animation: fade-up .8s ease .45s both;
+    }
+    .hero-actions {
+      display: flex; justify-content: center; gap: 1.2rem;
+      animation: fade-up .8s ease .55s both;
+    }
+    .btn-hero-primary {
+      padding: .85rem 2.4rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      border-radius: 8px;
+      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--deep); font-weight: 700;
+      box-shadow: 0 0 30px rgba(201,169,110,.3);
+      transition: all var(--ease);
+    }
+    .btn-hero-primary:hover { filter:brightness(1.12); box-shadow:0 0 50px rgba(201,169,110,.45); transform:translateY(-2px); }
+    .btn-hero-sec {
+      padding: .85rem 2.4rem;
+      border: 1px solid var(--border-h);
+      border-radius: 8px;
+      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+      transition: all var(--ease);
+    }
+    .btn-hero-sec:hover { background: var(--gold-glow); transform:translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      animation: fade-up .8s ease .8s both;
+    }
+    .scroll-text { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(180deg, var(--gold-dk), transparent);
+      animation: scroll-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse { 0%,100%{opacity:.3;transform:scaleY(.6) translateY(0);} 50%{opacity:1;transform:scaleY(1) translateY(5px);} }
+
+    /* ─── FEATURES STRIP ─── */
+    .features-strip {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: stretch;
+    }
+    .feat-item {
+      flex: 1;
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.5rem 2.2rem;
+      border-right: 1px solid var(--border);
+      transition: background var(--ease);
+    }
+    .feat-item:last-child { border-right: none; }
+    .feat-item:hover { background: rgba(201,169,110,.04); }
+    .feat-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-h);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      color: var(--gold); font-size: .9rem;
+    }
+    .feat-label { font-size: .78rem; font-weight: 600; color: var(--text); }
+    .feat-sub { font-size: .68rem; color: var(--muted); margin-top: 2px; }
+
+    /* ─── SECTIONS SHARED ─── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; display: inline-block;
+      width: 22px; height: 1px; background: var(--gold);
+    }
+    .section-h2 {
+      font-family: var(--font-d);
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      font-weight: 300; line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .section-h2 em { font-style: italic; color: var(--gold-lt); }
+    .section-p { color: var(--muted); line-height: 1.8; max-width: 520px; font-size: .92rem; }
+
+    /* ─── ABOUT ─── */
+    .about { background: var(--navy); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-stack {
+      position: relative; height: 420px;
+    }
+    .a-card {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .a-card-main {
+      width: 100%; height: 320px;
+      top: 0; left: 0;
+      background: linear-gradient(160deg, #0e1d30 0%, #071422 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .a-card-main::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 60% 20%, rgba(201,169,110,.12) 0%, transparent 60%);
+    }
+    .a-card-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,.04) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .a-card-icon {
+      font-size: 5rem; color: rgba(201,169,110,.12);
+      position: absolute; top: 2rem; right: 2rem;
+      font-family: var(--font-d); font-style: italic; font-weight: 300;
+    }
+    .a-card-label {
+      position: relative;
+      font-family: var(--font-d);
+      font-size: 1.3rem; font-weight: 400;
+      color: var(--text); margin-bottom: .2rem;
+    }
+    .a-card-sub { position: relative; font-size: .73rem; color: var(--muted); letter-spacing: .08em; }
+    .a-card-float {
+      width: 200px; height: 100px;
+      bottom: 0; right: -24px;
+      background: var(--card2);
+      border-color: rgba(201,169,110,.2);
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 1.2rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    }
+    .a-float-val {
+      font-family: var(--font-d);
+      font-size: 2.1rem; font-weight: 600;
+      color: var(--gold);
+    }
+    .a-float-label { font-size: .66rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem;
+    }
+    .about-stat {
+      padding: 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all var(--ease);
+    }
+    .about-stat:hover { border-color: var(--border-h); background: rgba(201,169,110,.04); }
+    .as-val {
+      font-family: var(--font-d);
+      font-size: 2rem; font-weight: 600; color: var(--gold-lt);
+    }
+    .as-label { font-size: .71rem; color: var(--muted); margin-top: 2px; }
+
+    /* ─── ROOMS ─── */
+    .rooms { background: var(--deep); }
+    .rooms-inner { max-width: 1200px; margin: 0 auto; }
+    .rooms-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .room-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all .32s ease;
+      cursor: pointer;
+    }
+    .room-card:hover {
+      border-color: rgba(201,169,110,.3);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .room-card.featured {
+      grid-column: span 2;
+    }
+    .room-visual {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .room-card.featured .room-visual { height: 280px; }
+    .room-visual-bg {
+      position: absolute; inset: 0;
+      transition: transform .5s ease;
+    }
+    .room-card:hover .room-visual-bg { transform: scale(1.04); }
+    .rv-deluxe {
+      background: linear-gradient(135deg, #0d1e30 0%, #162840 60%, #0a1520 100%);
+    }
+    .rv-suite {
+      background: linear-gradient(135deg, #1a1208 0%, #2e1e08 60%, #150e04 100%);
+    }
+    .rv-pres {
+      background: linear-gradient(135deg, #0a1a24 0%, #0e2535 60%, #080f18 100%);
+    }
+    .room-visual-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .room-visual-icon {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-size: 4rem; opacity: .12;
+      color: var(--gold);
+    }
+    .room-card.featured .room-visual-icon { font-size: 6rem; }
+    .room-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      padding: .3rem .8rem;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-h);
+      border-radius: 20px;
+      font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+    }
+    .room-body { padding: 1.5rem; }
+    .room-type {
+      font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: .4rem;
+    }
+    .room-name {
+      font-family: var(--font-d);
+      font-size: 1.35rem; font-weight: 400; margin-bottom: .8rem;
+    }
+    .room-card.featured .room-name { font-size: 1.7rem; }
+    .room-features {
+      display: flex; gap: 1rem; margin-bottom: 1rem;
+    }
+    .rf {
+      display: flex; align-items: center; gap: .35rem;
+      font-size: .68rem; color: var(--muted);
+    }
+    .rf i { color: var(--gold); font-size: .6rem; }
+    .room-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .room-price { font-family: var(--font-d); font-size: 1.4rem; color: var(--gold-lt); }
+    .room-price span { font-family: var(--font-b); font-size: .7rem; color: var(--muted); }
+    .btn-room {
+      padding: .45rem 1.1rem;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-h);
+      border-radius: 7px;
+      font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      transition: all var(--ease);
+    }
+    .btn-room:hover { background: rgba(201,169,110,.15); }
+
+    /* ─── AMENITIES ─── */
+    .amenities {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .amenities-inner { max-width: 1200px; margin: 0 auto; }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .am-card {
+      padding: 2rem 1.5rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .am-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,.06) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--ease);
+    }
+    .am-card:hover { border-color: var(--border-h); transform: translateY(-3px); }
+    .am-card:hover::before { opacity: 1; }
+    .am-icon {
+      width: 52px; height: 52px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-h);
+      border-radius: 14px;
+      display: grid; place-items: center;
+      color: var(--gold); font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+    .am-title {
+      font-family: var(--font-d);
+      font-size: 1.2rem; font-weight: 400; margin-bottom: .5rem;
+    }
+    .am-desc { font-size: .78rem; color: var(--muted); line-height: 1.75; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--navy); }
+    .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all var(--ease);
+    }
+    .testi-card:hover { border-color: var(--border-h); transform: translateY(-3px); }
+    .testi-stars { color: var(--gold); font-size: .8rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .testi-text {
+      font-family: var(--font-d);
+      font-size: 1.08rem; font-style: italic; font-weight: 300;
+      color: var(--text); line-height: 1.7; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-h);
+      display: grid; place-items: center;
+      font-family: var(--font-d);
+      font-size: 1rem; color: var(--gold-lt);
+    }
+    .testi-name { font-size: .84rem; font-weight: 600; }
+    .testi-origin { font-size: .7rem; color: var(--muted); margin-top: 1px; }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: var(--deep);
+      padding: 6rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 100% at 50% 50%, rgba(201,169,110,.07) 0%, transparent 65%);
+    }
+    .cta-inner {
+      max-width: 700px; margin: 0 auto;
+      position: relative; z-index: 1;
+      text-align: center;
+    }
+    .cta-inner .section-label { justify-content: center; }
+    .cta-h2 {
+      font-family: var(--font-d);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .cta-h2 em { color: var(--gold-lt); font-style: italic; }
+    .cta-sub { font-size: .92rem; color: var(--muted); line-height: 1.75; margin-bottom: 2.5rem; }
+    .cta-actions { display: flex; justify-content: center; gap: 1rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 4rem 4rem 2rem;
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand-name {
+      font-family: var(--font-d);
+      font-size: 1.6rem; font-weight: 600;
+      color: var(--gold-lt); margin-bottom: .5rem;
+    }
+    .footer-brand-tag {
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--dim); margin-bottom: 1rem;
+    }
+    .footer-brand-desc { font-size: .8rem; color: var(--muted); line-height: 1.8; }
+    .footer-col-title {
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-links a { font-size: .8rem; color: var(--muted); transition: color var(--ease); }
+    .footer-links a:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem;
+    }
+    .footer-copy { font-size: .72rem; color: var(--dim); }
+    .footer-socials { display: flex; gap: 1rem; }
+    .social-btn {
+      width: 34px; height: 34px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid; place-items: center;
+      color: var(--gold); font-size: .78rem;
+      transition: all var(--ease);
+    }
+    .social-btn:hover { border-color: var(--border-h); background: rgba(201,169,110,.15); }
+
+    /* ─── SCROLL REVEALS ─── */
+    .reveal { opacity: 0; transform: translateY(35px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+    .reveal-d4 { transition-delay: .4s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1024px) {
+      nav { padding: 1.2rem 2rem; }
+      nav.scrolled { padding: .9rem 2rem; }
+      section { padding: 5rem 2rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .rooms-grid { grid-template-columns: 1fr 1fr; }
+      .room-card.featured { grid-column: span 1; }
+      .amenities-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media(max-width:640px) {
+      .nav-links, .nav-cta .btn-outline { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .rooms-grid, .amenities-grid, .testi-grid { grid-template-columns: 1fr; }
+      .features-strip { flex-direction: column; }
+      .feat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .rooms-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .cta-actions { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <div class="nav-symbol">✦</div>
+      <div class="nav-title">Grandeur</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn-outline">Staff Login</a>
+      <a href="payment.html" class="btn-gold">Book a Room</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-ring hr1"></div>
+    <div class="hero-ring hr2"></div>
+    <div class="hero-ring hr3"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Est. 2012 · Rajshree, India</div>
+      <h1 class="hero-h1">
+        <span class="block">Where <em>Luxury</em></span>
+        <span class="block">Meets Legacy</span>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">
+        Experience unparalleled hospitality at Grandeur Hotel — where every detail is curated for the discerning traveller seeking perfection.
+      </p>
+      <div class="hero-actions">
+        <a href="payment.html" class="btn-hero-primary">Explore Rooms</a>
+        <a href="#about" class="btn-hero-sec">Our Story</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-star"></i></div>
+      <div>
+        <div class="feat-label">5-Star Experience</div>
+        <div class="feat-sub">Award-winning luxury hospitality</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-concierge-bell"></i></div>
+      <div>
+        <div class="feat-label">24/7 Concierge</div>
+        <div class="feat-sub">Always at your service</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-utensils"></i></div>
+      <div>
+        <div class="feat-label">Fine Dining</div>
+        <div class="feat-sub">Multi-cuisine restaurant & bar</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-spa"></i></div>
+      <div>
+        <div class="feat-label">Luxury Spa</div>
+        <div class="feat-sub">Rejuvenate mind & body</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-car"></i></div>
+      <div>
+        <div class="feat-label">Valet Parking</div>
+        <div class="feat-sub">Complimentary for all guests</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-card-stack">
+          <div class="a-card a-card-main">
+            <div class="a-card-pattern"></div>
+            <div class="a-card-icon">✦</div>
+            <div class="a-card-label">Grand Ballroom</div>
+            <div class="a-card-sub">The Heart of Grandeur</div>
+          </div>
+          <div class="a-card a-card-float">
+            <div class="a-float-val">4.9</div>
+            <div class="a-float-label">Guest Rating</div>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="as-val">48</div>
+            <div class="as-label">Luxury Rooms</div>
+          </div>
+          <div class="about-stat">
+            <div class="as-val">12+</div>
+            <div class="as-label">Years of Excellence</div>
+          </div>
+          <div class="about-stat">
+            <div class="as-val">15K+</div>
+            <div class="as-label">Happy Guests</div>
+          </div>
+          <div class="about-stat">
+            <div class="as-val">24/7</div>
+            <div class="as-label">Dedicated Service</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-h2">A Legacy of <em>Grandeur</em><br>& Excellence</h2>
+        <p class="section-p" style="margin-bottom:1.2rem;">
+          Nestled in the heart of Rajshree, Grandeur Hotel has been a beacon of luxury and refinement since 2012. We believe that true hospitality is an art — and we've spent over a decade perfecting it.
+        </p>
+        <p class="section-p" style="margin-bottom:2rem;">
+          From our meticulously designed rooms to our award-winning culinary experiences, every aspect of your stay is crafted to create memories that last a lifetime.
+        </p>
+        <a href="login.html" class="btn-gold" style="display:inline-block;">Access Management Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="rooms" id="rooms">
+    <div class="rooms-inner">
+      <div class="rooms-head reveal">
+        <div>
+          <div class="section-label">Accommodations</div>
+          <h2 class="section-h2">Our Finest <em>Rooms</em> & Suites</h2>
+        </div>
+        <a href="login.html" class="btn-outline" style="white-space:nowrap">View All Rooms</a>
+      </div>
+
+      <div class="rooms-grid">
+        <div class="room-card featured reveal reveal-d1">
+          <div class="room-visual">
+            <div class="room-visual-bg rv-suite"></div>
+            <div class="room-visual-pattern"></div>
+            <div class="room-visual-icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="room-badge">Most Popular</div>
+          </div>
+          <div class="room-body">
+            <div class="room-type">Presidential Suite</div>
+            <div class="room-name">The Maharaja Grandeur Suite</div>
+            <div class="room-features">
+              <div class="rf"><i class="fa-solid fa-maximize"></i> 120 m²</div>
+              <div class="rf"><i class="fa-solid fa-user-group"></i> Up to 4 guests</div>
+              <div class="rf"><i class="fa-solid fa-wifi"></i> High-Speed Wi-Fi</div>
+              <div class="rf"><i class="fa-solid fa-hot-tub-person"></i> Private Jacuzzi</div>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">₹18,500 <span>/ night</span></div>
+              <a href="payment.html?room=Presidential+Suite+%C2%B7+Room+701" class="btn-room">Book Now</a>
+            <div class="room-visual-pattern"></div>
+            <div class="room-visual-icon"><i class="fa-solid fa-bed"></i></div>
+          </div>
+          <div class="room-body">
+            <div class="room-type">Deluxe Room</div>
+            <div class="room-name">Deluxe King Room</div>
+            <div class="room-features">
+              <div class="rf"><i class="fa-solid fa-maximize"></i> 42 m²</div>
+              <div class="rf"><i class="fa-solid fa-user-group"></i> 2 guests</div>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">₹5,200 <span>/ night</span></div>
+              <a href="login.html" class="btn-room">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card reveal reveal-d3">
+          <div class="room-visual">
+            <div class="room-visual-bg rv-pres"></div>
+            <div class="room-visual-pattern"></div>
+            <div class="room-visual-icon"><i class="fa-solid fa-star"></i></div>
+          </div>
+          <div class="room-body">
+            <div class="room-type">Junior Suite</div>
+            <div class="room-name">Executive Suite</div>
+            <div class="room-features">
+              <div class="rf"><i class="fa-solid fa-maximize"></i> 68 m²</div>
+              <div class="rf"><i class="fa-solid fa-user-group"></i> 2 guests</div>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">₹9,800 <span>/ night</span></div>
+              <a href="login.html" class="btn-room">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-card reveal reveal-d2">
+          <div class="room-visual">
+            <div class="room-visual-bg rv-suite"></div>
+            <div class="room-visual-pattern"></div>
+            <div class="room-visual-icon"><i class="fa-solid fa-moon"></i></div>
+          </div>
+          <div class="room-body">
+            <div class="room-type">Standard Room</div>
+            <div class="room-name">Classic Twin Room</div>
+            <div class="room-features">
+              <div class="rf"><i class="fa-solid fa-maximize"></i> 32 m²</div>
+              <div class="rf"><i class="fa-solid fa-user-group"></i> 2 guests</div>
+            </div>
+            <div class="room-footer">
+              <div class="room-price">₹3,800 <span>/ night</span></div>
+              <a href="login.html" class="btn-room">Book Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section class="amenities" id="amenities">
+    <div class="amenities-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-label" style="justify-content:center">Hotel Amenities</div>
+        <h2 class="section-h2" style="text-align:center">Everything You <em>Desire</em></h2>
+      </div>
+      <div class="amenities-grid">
+        <div class="am-card reveal reveal-d1">
+          <div class="am-icon"><i class="fa-solid fa-utensils"></i></div>
+          <div class="am-title">Fine Dining</div>
+          <div class="am-desc">Multi-cuisine restaurant serving authentic Indian and continental cuisine, crafted by award-winning chefs.</div>
+        </div>
+        <div class="am-card reveal reveal-d2">
+          <div class="am-icon"><i class="fa-solid fa-spa"></i></div>
+          <div class="am-title">Wellness & Spa</div>
+          <div class="am-desc">Rejuvenate with our full-service spa offering Ayurvedic treatments, massages, and holistic therapies.</div>
+        </div>
+        <div class="am-card reveal reveal-d3">
+          <div class="am-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <div class="am-title">Fitness Centre</div>
+          <div class="am-desc">State-of-the-art gymnasium with modern equipment, personal trainers, and yoga sessions.</div>
+        </div>
+        <div class="am-card reveal reveal-d4">
+          <div class="am-icon"><i class="fa-solid fa-person-swimming"></i></div>
+          <div class="am-title">Swimming Pool</div>
+          <div class="am-desc">Sprawling outdoor pool with a pool bar, sun loungers, and breathtaking garden views.</div>
+        </div>
+        <div class="am-card reveal reveal-d1">
+          <div class="am-icon"><i class="fa-solid fa-people-roof"></i></div>
+          <div class="am-title">Banquet Halls</div>
+          <div class="am-desc">Elegant event spaces for weddings, corporate gatherings, and private celebrations up to 500 guests.</div>
+        </div>
+        <div class="am-card reveal reveal-d2">
+          <div class="am-icon"><i class="fa-solid fa-wifi"></i></div>
+          <div class="am-title">High-Speed Wi-Fi</div>
+          <div class="am-desc">Complimentary gigabit Wi-Fi throughout the property, ensuring you stay seamlessly connected.</div>
+        </div>
+        <div class="am-card reveal reveal-d3">
+          <div class="am-icon"><i class="fa-solid fa-car-side"></i></div>
+          <div class="am-title">Valet & Transport</div>
+          <div class="am-desc">Complimentary valet parking plus airport transfers and chauffeur-driven car hire on request.</div>
+        </div>
+        <div class="am-card reveal reveal-d4">
+          <div class="am-icon"><i class="fa-solid fa-martini-glass"></i></div>
+          <div class="am-title">Rooftop Lounge</div>
+          <div class="am-desc">Exclusive rooftop bar with panoramic city views, curated cocktails, and live music evenings.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-inner">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-label" style="justify-content:center">Guest Reviews</div>
+        <h2 class="section-h2" style="text-align:center">Voices of <em>Grandeur</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal reveal-d1">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"An absolutely unforgettable stay. The rooms are exquisite, the staff anticipate your every need, and the dining is simply extraordinary."</div>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div>
+              <div class="testi-name">Ravi Sharma</div>
+              <div class="testi-origin">Mumbai, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-d2">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"The Presidential Suite was beyond our expectations. We felt like royalty from the moment we arrived. Truly a world-class hotel."</div>
+          <div class="testi-author">
+            <div class="testi-avatar">P</div>
+            <div>
+              <div class="testi-name">Priya Mehta</div>
+              <div class="testi-origin">Pune, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal reveal-d3">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Grandeur lives up to its name in every way. Impeccable service, stunning décor, and an atmosphere of quiet luxury that is hard to find."</div>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div>
+              <div class="testi-name">Anjali Desai</div>
+              <div class="testi-origin">Delhi, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div class="cta-banner-bg"></div>
+    <div class="cta-inner reveal">
+      <div class="section-label">Reserve Your Stay</div>
+      <h2 class="cta-h2">Begin Your <em>Grandeur</em><br>Experience Today</h2>
+      <p class="cta-sub">Join thousands of satisfied guests who have made Grandeur their home away from home. Your perfect stay awaits.</p>
+      <div class="cta-actions">
+        <a href="payment.html" class="btn-hero-primary">Book Now</a>
+        <a href="tel:+91-000-000-0000" class="btn-hero-sec"><i class="fa-solid fa-phone" style="margin-right:.5rem"></i>Call Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Grandeur</div>
+        <div class="footer-brand-tag">Hotel & Resorts · Est. 2012</div>
+        <p class="footer-brand-desc">Where every stay is a story worth telling. Experience unmatched luxury and warm hospitality in the heart of Rajshree.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#rooms">Rooms & Suites</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Fine Dining</a></li>
+          <li><a href="#">Spa & Wellness</a></li>
+          <li><a href="events.html">Event Hosting</a></li>
+          <li><a href="#">Airport Transfer</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Rajshree, India</a></li>
+          <li><a href="tel:+91-000-000-0000">+91 000 000 0000</a></li>
+          <li><a href="mailto:info@grandeur.in">info@grandeur.in</a></li>
+          <li><a href="login.html">Staff Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Grandeur Hotel. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

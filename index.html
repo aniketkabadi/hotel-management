@@ -1,0 +1,1098 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>rajshree Hotel — Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <div class="brand-name">Grandeur</div>
+        <div class="brand-sub">Hotel Management</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">OVERVIEW</div>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="rooms">
+        <i class="fa-solid fa-bed"></i> Rooms
+      </a>
+
+      <div class="nav-group-label">OPERATIONS</div>
+      <a href="#" class="nav-item" data-page="bookings">
+        <i class="fa-solid fa-calendar-check"></i> Bookings
+      </a>
+      <a href="#" class="nav-item" data-page="guests">
+        <i class="fa-solid fa-users"></i> Guests
+      </a>
+      <a href="#" class="nav-item" data-page="staff">
+        <i class="fa-solid fa-user-tie"></i> Staff
+      </a>
+
+      <div class="nav-group-label">SERVICES</div>
+      <a href="food-order.html" class="nav-item">
+        <i class="fa-solid fa-utensils"></i> Food Order
+      </a>
+      <a href="#" class="nav-item" data-page="events">
+        <i class="fa-solid fa-calendar-star"></i> Events
+      </a>
+
+      <div class="nav-group-label">FINANCE</div>
+      <a href="#" class="nav-item" data-page="billing">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Billing
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-avatar" id="user-avatar">?</div>
+      <div>
+        <div class="admin-name" id="user-name">—</div>
+        <div class="admin-role" id="user-role">—</div>
+      </div>
+      <i class="fa-solid fa-arrow-right-from-bracket logout-icon" id="logout-btn" style="cursor:pointer" title="Sign Out"></i>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="page-title" id="page-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search guests, rooms…" />
+        </div>
+        <div class="notif-btn"><i class="fa-regular fa-bell"></i><span class="notif-dot"></span></div>
+        <div class="date-chip"><i class="fa-regular fa-calendar"></i> <span id="today-date"></span></div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="page-container">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="page-dashboard">
+        <div class="section-header">
+          <h2 id="greeting-text">Good Morning, <em id="greeting-name">—</em> ✦</h2>
+          <p>Here's what's happening at Grandeur today.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="--accent:#c9a96e">
+            <div class="stat-icon"><i class="fa-solid fa-bed"></i></div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-rooms">48</div>
+              <div class="stat-label">Total Rooms</div>
+              <div class="stat-sub"><span class="tag green">32 Occupied</span> 16 Available</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#7eb8d4">
+            <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-bookings">124</div>
+              <div class="stat-label">Active Bookings</div>
+              <div class="stat-sub"><span class="tag blue">18 Check-ins Today</span></div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#a0c4a0">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-guests">87</div>
+              <div class="stat-label">Current Guests</div>
+              <div class="stat-sub"><span class="tag green">+12 from yesterday</span></div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#e09090">
+            <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-body">
+              <div class="stat-value" id="stat-revenue">₹2.4L</div>
+              <div class="stat-label">Revenue Today</div>
+              <div class="stat-sub"><span class="tag green">↑ 8% from last week</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card wide">
+            <div class="card-head"><span>Recent Bookings</span><button class="btn-ghost" data-page="bookings">View All</button></div>
+            <table class="data-table">
+              <thead><tr><th>Guest</th><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th></tr></thead>
+              <tbody id="recent-bookings-body"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><span>Room Status</span></div>
+            <div class="room-status-chart" id="room-chart"></div>
+            <div class="room-legend">
+              <div class="legend-item"><span class="dot" style="background:#c9a96e"></span>Occupied (67%)</div>
+              <div class="legend-item"><span class="dot" style="background:#3a4a5a"></span>Available (25%)</div>
+              <div class="legend-item"><span class="dot" style="background:#e09090"></span>Maintenance (8%)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ROOMS ===== -->
+      <section class="page" id="page-rooms">
+        <div class="section-header-row">
+          <div><h2>Rooms</h2><p>Manage all hotel rooms and their availability.</p></div>
+          <button class="btn-primary" id="add-room-btn"><i class="fa-solid fa-plus"></i> Add Room</button>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="available">Available</button>
+          <button class="filter-btn" data-filter="occupied">Occupied</button>
+          <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+        </div>
+        <div class="rooms-grid" id="rooms-grid"></div>
+      </section>
+
+      <!-- ===== BOOKINGS ===== -->
+      <section class="page" id="page-bookings">
+        <div class="section-header-row">
+          <div><h2>Bookings</h2><p>All reservations and check-in/out management.</p></div>
+          <button class="btn-primary" id="add-booking-btn"><i class="fa-solid fa-plus"></i> New Booking</button>
+        </div>
+        <div class="card">
+          <table class="data-table full">
+            <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Type</th><th>Check-In</th><th>Check-Out</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== GUESTS ===== -->
+      <section class="page" id="page-guests">
+        <div class="section-header-row">
+          <div><h2>Guests</h2><p>Guest profiles and history.</p></div>
+          <button class="btn-primary" id="add-guest-btn"><i class="fa-solid fa-plus"></i> Add Guest</button>
+        </div>
+        <div class="guests-grid" id="guests-grid"></div>
+      </section>
+
+      <!-- ===== STAFF ===== -->
+      <section class="page" id="page-staff">
+        <div class="section-header-row">
+          <div><h2>Staff</h2><p>Hotel staff directory and roles.</p></div>
+          <button class="btn-primary"><i class="fa-solid fa-plus"></i> Add Staff</button>
+        </div>
+        <div class="card">
+          <table class="data-table full">
+            <thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Contact</th><th>Since</th><th>Status</th></tr></thead>
+            <tbody id="staff-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== BILLING ===== -->
+      <section class="page" id="page-billing">
+        <div class="section-header-row">
+          <div><h2>Billing</h2><p>Invoices and payment records.</p></div>
+          <button class="btn-primary" onclick="window.open('payment.html','_blank')"><i class="fa-solid fa-credit-card"></i> Process Payment</button>
+        </div>
+        <div class="stats-grid" style="margin-bottom:2rem">
+          <div class="stat-card" style="--accent:#c9a96e"><div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div><div class="stat-body"><div class="stat-value">₹14.2L</div><div class="stat-label">Monthly Revenue</div></div></div>
+          <div class="stat-card" style="--accent:#a0c4a0"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div class="stat-body"><div class="stat-value">₹12.8L</div><div class="stat-label">Collected</div></div></div>
+          <div class="stat-card" style="--accent:#e09090"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div class="stat-body"><div class="stat-value">₹1.4L</div><div class="stat-label">Pending</div></div></div>
+        </div>
+        <div class="card">
+          <table class="data-table full">
+            <thead><tr><th>Invoice #</th><th>Guest</th><th>Room</th><th>Nights</th><th>Amount</th><th>Paid</th><th>Status</th></tr></thead>
+            <tbody id="billing-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== EVENTS ===== -->
+      <section class="page" id="page-events" style="padding:0;overflow:hidden;">
+
+        <style>
+          /* ── Events page scoped styles ── */
+          #page-events {
+            --ev-gold:      #c9a96e;
+            --ev-gold-lt:   #e0c48a;
+            --ev-gold-dk:   #8a6d3f;
+            --ev-gold-glow: rgba(201,169,110,.18);
+            --ev-deep:      #060c14;
+            --ev-navy:      #0a1420;
+            --ev-card:      #0f1c2b;
+            --ev-card2:     #132030;
+            --ev-border:    rgba(201,169,110,.13);
+            --ev-border-h:  rgba(201,169,110,.3);
+            --ev-muted:     #7a8fa8;
+            --ev-dim:       #3d5470;
+            --ev-green:     #5cb88a;
+            --ev-red:       #e07878;
+            --ev-ease:      0.28s cubic-bezier(0.4,0,0.2,1);
+            font-family: 'DM Sans', sans-serif;
+            background: var(--ev-deep);
+            color: #eef2f8;
+          }
+
+          .ev-wrap { padding: 2rem; }
+
+          /* hero strip */
+          .ev-hero {
+            background:
+              radial-gradient(ellipse at 50% 0%, rgba(201,169,110,.14) 0%, transparent 65%),
+              var(--ev-deep);
+            padding: 3.5rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid var(--ev-border);
+          }
+          .ev-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+              repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,169,110,.02) 80px, rgba(201,169,110,.02) 81px),
+              repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,169,110,.02) 80px, rgba(201,169,110,.02) 81px);
+            pointer-events: none;
+          }
+          .ev-eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+            color: var(--ev-gold); margin-bottom: 1rem;
+          }
+          .ev-eyebrow::before, .ev-eyebrow::after { content: ''; width: 32px; height: 1px; background: var(--ev-gold); opacity: .5; }
+          .ev-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 300; line-height: 1.08;
+            margin-bottom: 1rem;
+          }
+          .ev-hero h1 em { font-style: italic; color: var(--ev-gold-lt); }
+          .ev-hero-sub { font-size: .9rem; color: var(--ev-muted); max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+          .ev-hero-actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+          .ev-btn-primary {
+            padding: .75rem 2rem;
+            background: linear-gradient(135deg, var(--ev-gold), var(--ev-gold-dk));
+            border-radius: 9px; border: none; cursor: pointer;
+            font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--ev-deep); font-weight: 700;
+            transition: all var(--ev-ease);
+            box-shadow: 0 0 24px rgba(201,169,110,.28);
+          }
+          .ev-btn-primary:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(201,169,110,.45); }
+          .ev-btn-sec {
+            padding: .75rem 2rem;
+            border: 1px solid var(--ev-border-h); border-radius: 9px; cursor: pointer;
+            font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+            color: var(--ev-gold); background: transparent;
+            transition: all var(--ev-ease);
+          }
+          .ev-btn-sec:hover { background: var(--ev-gold-glow); transform: translateY(-2px); }
+          .ev-hero-stats {
+            display: flex; gap: 2.5rem; justify-content: center;
+            padding-top: 2rem; border-top: 1px solid var(--ev-border);
+            flex-wrap: wrap;
+          }
+          .ev-stat-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--ev-gold-lt); line-height: 1; }
+          .ev-stat-lbl { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ev-muted); margin-top: 3px; }
+
+          /* filter bar */
+          .ev-filter-bar {
+            background: var(--ev-navy);
+            border-bottom: 1px solid var(--ev-border);
+            padding: 1rem 2rem;
+            display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+          }
+          .ev-filter-label { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ev-muted); }
+          .ev-filter-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+          .ev-filter-btn {
+            padding: .38rem 1rem; border-radius: 50px;
+            font-size: .73rem; letter-spacing: .06em; border: 1px solid var(--ev-border);
+            color: var(--ev-muted); background: transparent; cursor: pointer;
+            transition: all var(--ev-ease);
+          }
+          .ev-filter-btn:hover { border-color: var(--ev-gold-dk); color: #eef2f8; }
+          .ev-filter-btn.active { background: var(--ev-gold-glow); border-color: var(--ev-gold-dk); color: var(--ev-gold-lt); }
+
+          /* featured event */
+          .ev-featured {
+            background: var(--ev-card);
+            border: 1px solid var(--ev-border-h);
+            border-radius: 18px; overflow: hidden;
+            display: grid; grid-template-columns: 1fr 1fr;
+            margin-bottom: 2.5rem; position: relative;
+          }
+          .ev-featured::before {
+            content: 'Featured';
+            position: absolute; top: 18px; left: 18px;
+            padding: 4px 12px;
+            background: var(--ev-gold); color: var(--ev-deep);
+            font-weight: 700; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+            border-radius: 50px; z-index: 3;
+          }
+          .ev-feat-visual {
+            min-height: 380px;
+            background: radial-gradient(ellipse at 50% 30%, rgba(201,169,110,.22) 0%, transparent 65%), linear-gradient(160deg,#0d1825 0%,#060c14 100%);
+            display: flex; align-items: center; justify-content: center;
+          }
+          .ev-feat-icon {
+            width: 110px; height: 110px;
+            background: rgba(201,169,110,.1); border: 2px solid rgba(201,169,110,.22);
+            border-radius: 50%; display: grid; place-items: center;
+            font-size: 3rem; color: var(--ev-gold);
+            box-shadow: 0 0 50px rgba(201,169,110,.18);
+          }
+          .ev-feat-body { padding: 2.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+          .ev-feat-tag {
+            display: inline-block; margin-bottom: 1rem;
+            padding: 4px 12px; background: var(--ev-gold-glow); border: 1px solid var(--ev-border-h);
+            border-radius: 50px; font-size: .63rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ev-gold);
+          }
+          .ev-feat-title { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; line-height: 1.1; margin-bottom: .8rem; }
+          .ev-feat-title em { font-style: italic; color: var(--ev-gold-lt); }
+          .ev-feat-desc { font-size: .86rem; color: var(--ev-muted); line-height: 1.75; margin-bottom: 1.5rem; }
+          .ev-feat-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.8rem; }
+          .ev-feat-detail {
+            background: rgba(255,255,255,.03); border: 1px solid var(--ev-border);
+            border-radius: 10px; padding: 10px 12px;
+          }
+          .ev-fd-label { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ev-muted); margin-bottom: 2px; }
+          .ev-fd-value { font-size: .86rem; color: #eef2f8; font-weight: 500; }
+          .ev-feat-price-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+          .ev-feat-price { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--ev-gold-lt); }
+          .ev-feat-price small { font-size: .8rem; color: var(--ev-muted); font-family: 'DM Sans', sans-serif; }
+
+          /* events grid */
+          .ev-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 22px;
+          }
+          .ev-card {
+            background: var(--ev-card); border: 1px solid var(--ev-border);
+            border-radius: 14px; overflow: hidden;
+            transition: all var(--ev-ease); position: relative;
+          }
+          .ev-card:hover { border-color: var(--ev-border-h); transform: translateY(-4px); box-shadow: 0 18px 45px rgba(0,0,0,.5); }
+          .ev-badge {
+            position: absolute; top: 14px; left: 14px;
+            padding: 4px 10px; border-radius: 50px;
+            font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; z-index: 2;
+          }
+          .ev-badge-upcoming { background: rgba(201,169,110,.2); color: var(--ev-gold-lt); border: 1px solid rgba(201,169,110,.3); }
+          .ev-badge-popular  { background: rgba(92,184,138,.15); color: #5cb88a; border: 1px solid rgba(92,184,138,.25); }
+          .ev-badge-limited  { background: rgba(224,120,120,.15); color: #e07878; border: 1px solid rgba(224,120,120,.25); }
+          .ev-badge-soldout  { background: rgba(255,255,255,.06); color: var(--ev-muted); border: 1px solid var(--ev-border); }
+          .ev-visual {
+            height: 190px; position: relative;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+          }
+          .ev-visual-bg { position: absolute; inset: 0; background: var(--ev-bg-gradient, linear-gradient(135deg,#0d1825 0%,#0a1420 100%)); }
+          .ev-visual-accent { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, var(--ev-accent, rgba(201,169,110,.15)) 0%, transparent 70%); }
+          .ev-icon-wrap {
+            width: 72px; height: 72px;
+            background: rgba(201,169,110,.1); border: 1px solid rgba(201,169,110,.2);
+            border-radius: 50%; display: grid; place-items: center;
+            font-size: 1.8rem; color: var(--ev-gold); position: relative; z-index: 1;
+          }
+          .ev-date-badge {
+            position: absolute; top: 14px; right: 14px;
+            background: rgba(6,12,20,.82); border: 1px solid var(--ev-border);
+            border-radius: 10px; padding: 7px 11px; text-align: center; z-index: 2;
+          }
+          .ev-date-day { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--ev-gold-lt); line-height: 1; }
+          .ev-date-mon { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ev-muted); }
+          .ev-body { padding: 20px; }
+          .ev-category { font-size: .63rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ev-gold-dk); margin-bottom: 5px; }
+          .ev-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; line-height: 1.2; margin-bottom: 7px; }
+          .ev-desc { font-size: .82rem; color: var(--ev-muted); line-height: 1.65; margin-bottom: 14px; }
+          .ev-meta {
+            display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;
+            padding: 12px; background: rgba(255,255,255,.02); border: 1px solid var(--ev-border); border-radius: 9px;
+          }
+          .ev-meta-row { display: flex; align-items: center; gap: 9px; font-size: .78rem; color: var(--ev-muted); }
+          .ev-meta-row i { width: 13px; color: var(--ev-gold-dk); font-size: .76rem; }
+          .ev-meta-row strong { color: #eef2f8; font-weight: 500; }
+          .ev-seats-bar { margin-bottom: 14px; }
+          .ev-seats-text { display: flex; justify-content: space-between; font-size: .73rem; color: var(--ev-muted); margin-bottom: 5px; }
+          .ev-seats-text strong { color: #eef2f8; }
+          .ev-progress-track { height: 4px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; }
+          .ev-progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--ev-gold-dk), var(--ev-gold)); transition: width .6s ease; }
+          .ev-footer { display: flex; align-items: center; justify-content: space-between; }
+          .ev-price-label { font-size: .63rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ev-muted); }
+          .ev-price { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--ev-gold-lt); line-height: 1; }
+          .ev-price span { font-size: .78rem; color: var(--ev-muted); font-family: 'DM Sans', sans-serif; }
+          .ev-btn-register {
+            padding: .55rem 1.3rem;
+            background: linear-gradient(135deg, var(--ev-gold), var(--ev-gold-dk));
+            color: var(--ev-deep); font-weight: 700;
+            font-size: .73rem; letter-spacing: .1em; text-transform: uppercase;
+            border-radius: 8px; border: none; cursor: pointer;
+            transition: all var(--ev-ease);
+          }
+          .ev-btn-register:hover { filter: brightness(1.1); box-shadow: 0 4px 14px rgba(201,169,110,.38); transform: translateY(-1px); }
+          .ev-btn-register.disabled { background: rgba(255,255,255,.06); color: var(--ev-muted); cursor: not-allowed; filter: none; box-shadow: none; transform: none; }
+
+          /* packages */
+          .ev-pkg-section {
+            background: var(--ev-navy);
+            border-top: 1px solid var(--ev-border);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+          }
+          .ev-pkg-header { text-align: center; margin-bottom: 2.5rem; }
+          .ev-section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ev-gold); margin-bottom: .8rem;
+          }
+          .ev-section-label::before { content: ''; width: 22px; height: 1px; background: var(--ev-gold); opacity: .6; }
+          .ev-section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem,3vw,2.6rem); font-weight: 300; margin-bottom: .6rem; }
+          .ev-section-title em { font-style: italic; color: var(--ev-gold-lt); }
+          .ev-section-sub { font-size: .88rem; color: var(--ev-muted); line-height: 1.7; max-width: 500px; margin: 0 auto; }
+          .ev-pkg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+          .ev-pkg-card {
+            background: var(--ev-card); border: 1px solid var(--ev-border);
+            border-radius: 14px; padding: 1.8rem; position: relative; overflow: hidden;
+            transition: all var(--ev-ease);
+          }
+          .ev-pkg-card:hover { border-color: var(--ev-border-h); transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,.4); }
+          .ev-pkg-card.popular { border-color: rgba(201,169,110,.35); background: linear-gradient(160deg,#132030 0%,#0f1c2b 100%); }
+          .ev-popular-tag {
+            position: absolute; top: 0; right: 22px;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, var(--ev-gold), var(--ev-gold-dk));
+            color: var(--ev-deep); font-weight: 700;
+            font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+            border-radius: 0 0 9px 9px;
+          }
+          .ev-pkg-icon {
+            width: 48px; height: 48px; background: var(--ev-gold-glow); border: 1px solid var(--ev-border-h);
+            border-radius: 12px; display: grid; place-items: center;
+            font-size: 1.3rem; color: var(--ev-gold); margin-bottom: 1rem;
+          }
+          .ev-pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; margin-bottom: .2rem; }
+          .ev-pkg-sub { font-size: .78rem; color: var(--ev-muted); margin-bottom: 1.2rem; }
+          .ev-pkg-price { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; color: var(--ev-gold-lt); line-height: 1; margin-bottom: .2rem; }
+          .ev-pkg-price small { font-size: .85rem; color: var(--ev-muted); font-family: 'DM Sans', sans-serif; }
+          .ev-pkg-per { font-size: .72rem; color: var(--ev-muted); margin-bottom: 1.3rem; }
+          .ev-pkg-features { list-style: none; margin-bottom: 1.6rem; display: flex; flex-direction: column; gap: 8px; }
+          .ev-pkg-features li { display: flex; align-items: center; gap: 8px; font-size: .81rem; color: var(--ev-muted); }
+          .ev-pkg-features li i { color: var(--ev-gold); font-size: .72rem; flex-shrink: 0; }
+          .ev-pkg-features li.ev-excluded { color: var(--ev-dim); }
+          .ev-pkg-features li.ev-excluded i { color: var(--ev-dim); }
+          .ev-btn-pkg {
+            width: 100%; padding: .68rem; border-radius: 9px;
+            font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+            cursor: pointer; transition: all var(--ev-ease);
+          }
+          .ev-btn-pkg-gold { background: linear-gradient(135deg, var(--ev-gold), var(--ev-gold-dk)); color: var(--ev-deep); border: none; }
+          .ev-btn-pkg-gold:hover { filter: brightness(1.1); box-shadow: 0 4px 18px rgba(201,169,110,.38); }
+          .ev-btn-pkg-outline { border: 1px solid var(--ev-border-h); color: var(--ev-gold); background: none; }
+          .ev-btn-pkg-outline:hover { background: var(--ev-gold-glow); }
+
+          /* registration modal (scoped) */
+          .ev-modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,.78); backdrop-filter: blur(6px);
+            z-index: 600; place-items: center;
+          }
+          .ev-modal-overlay.open { display: grid; }
+          .ev-modal {
+            background: var(--ev-card); border: 1px solid var(--ev-border-h);
+            border-radius: 18px; width: 100%; max-width: 540px;
+            margin: 16px; box-shadow: 0 28px 75px rgba(0,0,0,.7);
+            animation: evSlideIn .3s ease; max-height: 92vh; overflow-y: auto;
+          }
+          @keyframes evSlideIn { from { opacity:0; transform: translateY(-18px) scale(.97); } to { opacity:1; transform: translateY(0) scale(1); } }
+          .ev-modal-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 26px 14px; border-bottom: 1px solid var(--ev-border);
+            position: sticky; top: 0; background: var(--ev-card); z-index: 1; border-radius: 18px 18px 0 0;
+          }
+          .ev-modal-pretitle { font-size: .63rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ev-gold-dk); margin-bottom: 3px; }
+          .ev-modal-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 500; color: var(--ev-gold-lt); }
+          .ev-modal-close {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: rgba(255,255,255,.04); border: 1px solid var(--ev-border);
+            color: var(--ev-muted); display: grid; place-items: center; cursor: pointer;
+            transition: all var(--ev-ease); flex-shrink: 0;
+          }
+          .ev-modal-close:hover { color: var(--ev-red); border-color: var(--ev-red); }
+          .ev-modal-body { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 14px; }
+          .ev-sum-card {
+            background: rgba(255,255,255,.03); border: 1px solid var(--ev-border);
+            border-radius: 11px; padding: 13px 15px;
+            display: flex; align-items: center; gap: 13px;
+          }
+          .ev-sum-icon {
+            width: 44px; height: 44px; background: var(--ev-gold-glow); border: 1px solid var(--ev-border-h);
+            border-radius: 11px; display: grid; place-items: center; font-size: 1.1rem; color: var(--ev-gold); flex-shrink: 0;
+          }
+          .ev-sum-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; }
+          .ev-sum-date { font-size: .76rem; color: var(--ev-muted); }
+          .ev-form-row { display: flex; gap: 11px; }
+          .ev-form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+          .ev-form-group label { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ev-muted); }
+          .ev-form-group input, .ev-form-group select, .ev-form-group textarea {
+            background: rgba(255,255,255,.04); border: 1px solid var(--ev-border);
+            border-radius: 9px; padding: 9px 12px; color: #eef2f8; font-size: .86rem;
+            outline: none; transition: all var(--ev-ease); font-family: 'DM Sans', sans-serif;
+          }
+          .ev-form-group input:focus, .ev-form-group select:focus, .ev-form-group textarea:focus {
+            border-color: var(--ev-gold-dk); box-shadow: 0 0 0 3px var(--ev-gold-glow);
+          }
+          .ev-form-group select option { background: var(--ev-card); }
+          .ev-form-group textarea { resize: vertical; min-height: 72px; }
+          .ev-fee-box {
+            background: rgba(201,169,110,.06); border: 1px solid var(--ev-border);
+            border-radius: 11px; padding: 15px;
+          }
+          .ev-fee-row { display: flex; justify-content: space-between; font-size: .83rem; color: var(--ev-muted); margin-bottom: 7px; }
+          .ev-fee-row.ev-total { font-size: .92rem; font-weight: 600; color: #eef2f8; border-top: 1px solid var(--ev-border); padding-top: 9px; margin-top: 3px; }
+          .ev-fee-row.ev-total span:last-child { color: var(--ev-gold-lt); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
+          .ev-modal-actions { display: flex; gap: 9px; }
+          .ev-btn-cancel {
+            flex: 1; padding: .7rem; border: 1px solid var(--ev-border); color: var(--ev-muted);
+            background: none; border-radius: 9px; cursor: pointer;
+            font-size: .76rem; letter-spacing: .08em; text-transform: uppercase;
+            transition: all var(--ev-ease);
+          }
+          .ev-btn-cancel:hover { border-color: var(--ev-border-h); color: #eef2f8; }
+          .ev-btn-confirm {
+            flex: 2; padding: .7rem;
+            background: linear-gradient(135deg, var(--ev-gold), var(--ev-gold-dk));
+            color: var(--ev-deep); font-weight: 700; border-radius: 9px; border: none; cursor: pointer;
+            font-size: .76rem; letter-spacing: .1em; text-transform: uppercase;
+            transition: all var(--ev-ease);
+          }
+          .ev-btn-confirm:hover { filter: brightness(1.1); box-shadow: 0 4px 18px rgba(201,169,110,.38); }
+
+          /* success modal */
+          .ev-success-modal {
+            background: var(--ev-card); border: 1px solid var(--ev-border-h);
+            border-radius: 18px; width: 100%; max-width: 400px; margin: 16px;
+            box-shadow: 0 28px 75px rgba(0,0,0,.7); padding: 2.8rem 2.2rem; text-align: center;
+            animation: evSlideIn .3s ease;
+          }
+          .ev-success-icon {
+            width: 76px; height: 76px; background: rgba(92,184,138,.12); border: 2px solid rgba(92,184,138,.3);
+            border-radius: 50%; display: grid; place-items: center;
+            font-size: 2rem; color: var(--ev-green); margin: 0 auto 1.3rem;
+          }
+          .ev-success-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 500; margin-bottom: .7rem; }
+          .ev-success-msg { font-size: .86rem; color: var(--ev-muted); line-height: 1.65; margin-bottom: 1.6rem; }
+          .ev-booking-ref {
+            background: var(--ev-gold-glow); border: 1px solid var(--ev-border-h);
+            border-radius: 10px; padding: 12px;
+            font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--ev-gold-lt);
+            letter-spacing: .1em; margin-bottom: 1.6rem;
+          }
+          .ev-booking-ref small { display: block; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ev-muted); font-family: 'DM Sans', sans-serif; margin-bottom: 3px; }
+
+          @media (max-width: 780px) {
+            .ev-featured { grid-template-columns: 1fr; }
+            .ev-feat-visual { min-height: 220px; }
+            .ev-feat-body { padding: 1.8rem; }
+            .ev-pkg-grid { grid-template-columns: 1fr; }
+            .ev-grid { grid-template-columns: 1fr; }
+          }
+        </style>
+
+        <!-- HERO -->
+        <div class="ev-hero">
+          <div class="ev-eyebrow">Grandeur Hotel Events</div>
+          <h1>Unforgettable<br><em>Celebrations</em><br>&amp; Gatherings</h1>
+          <p class="ev-hero-sub">From intimate ceremonies to grand galas — experience the art of hospitality at its finest. Every event crafted with meticulous care.</p>
+          <div class="ev-hero-actions">
+            <button class="ev-btn-primary" onclick="document.getElementById('ev-grid-section').scrollIntoView({behavior:'smooth'})">
+              <i class="fa-solid fa-calendar-check" style="margin-right:.5rem"></i>Browse Events
+            </button>
+            <button class="ev-btn-sec" onclick="document.getElementById('ev-pkg-section').scrollIntoView({behavior:'smooth'})">View Packages</button>
+          </div>
+          <div class="ev-hero-stats">
+            <div><div class="ev-stat-val">500+</div><div class="ev-stat-lbl">Events Hosted</div></div>
+            <div><div class="ev-stat-val">12</div><div class="ev-stat-lbl">Event Venues</div></div>
+            <div><div class="ev-stat-val">4.9★</div><div class="ev-stat-lbl">Avg. Rating</div></div>
+            <div><div class="ev-stat-val">24/7</div><div class="ev-stat-lbl">Concierge</div></div>
+          </div>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="ev-filter-bar" id="ev-grid-section">
+          <span class="ev-filter-label">Filter:</span>
+          <div class="ev-filter-btns">
+            <button class="ev-filter-btn active" onclick="evFilter('all',this)">All Events</button>
+            <button class="ev-filter-btn" onclick="evFilter('wedding',this)">Weddings</button>
+            <button class="ev-filter-btn" onclick="evFilter('conference',this)">Conferences</button>
+            <button class="ev-filter-btn" onclick="evFilter('gala',this)">Galas &amp; Dinners</button>
+            <button class="ev-filter-btn" onclick="evFilter('cultural',this)">Cultural</button>
+            <button class="ev-filter-btn" onclick="evFilter('celebration',this)">Celebrations</button>
+          </div>
+        </div>
+
+        <!-- EVENTS CONTENT -->
+        <div class="ev-wrap">
+
+          <!-- FEATURED -->
+          <div class="ev-featured" data-category="gala">
+            <div class="ev-feat-visual">
+              <div class="ev-feat-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+            </div>
+            <div class="ev-feat-body">
+              <span class="ev-feat-tag">Signature Event</span>
+              <h2 class="ev-feat-title">Grand Annual<br><em>Gala Soirée</em> 2025</h2>
+              <p class="ev-feat-desc">An extraordinary evening of fine dining, live orchestral performances, and curated art installations. Dress code: Black Tie. This is the event of the year at Grandeur — a night that defines the very meaning of luxury.</p>
+              <div class="ev-feat-details">
+                <div class="ev-feat-detail"><div class="ev-fd-label">Date &amp; Time</div><div class="ev-fd-value">Dec 31, 2025 · 7:00 PM</div></div>
+                <div class="ev-feat-detail"><div class="ev-fd-label">Venue</div><div class="ev-fd-value">Grand Ballroom · Level 3</div></div>
+                <div class="ev-feat-detail"><div class="ev-fd-label">Capacity</div><div class="ev-fd-value">400 Guests · 87 Remaining</div></div>
+                <div class="ev-feat-detail"><div class="ev-fd-label">Dress Code</div><div class="ev-fd-value">Black Tie Mandatory</div></div>
+              </div>
+              <div class="ev-feat-price-row">
+                <div>
+                  <div style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ev-muted)">Per Person</div>
+                  <div class="ev-feat-price">₹18,500 <small>/ person</small></div>
+                </div>
+                <button class="ev-btn-primary" onclick="evOpenModal('Grand Annual Gala Soirée 2025','fa-champagne-glasses','Dec 31, 2025 · 7:00 PM',18500)">
+                  <i class="fa-solid fa-ticket" style="margin-right:.5rem"></i>Reserve Seat
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- EVENTS GRID -->
+          <div class="ev-grid" id="eventsGrid">
+
+            <!-- Wedding Showcase -->
+            <div class="ev-card" data-category="wedding">
+              <span class="ev-badge ev-badge-popular">Popular</span>
+              <div class="ev-visual">
+                <div class="ev-visual-bg" style="background:linear-gradient(135deg,#1a1020 0%,#0d0a18 100%)"></div>
+                <div class="ev-visual-accent" style="--ev-accent:rgba(224,180,140,.18)"></div>
+                <div class="ev-icon-wrap"><i class="fa-solid fa-heart"></i></div>
+                <div class="ev-date-badge"><div class="ev-date-day">15</div><div class="ev-date-mon">Nov</div></div>
+              </div>
+              <div class="ev-body">
+                <div class="ev-category">Wedding Ceremony</div>
+                <div class="ev-name">Royal Garden Wedding Showcase</div>
+                <p class="ev-desc">Experience our award-winning wedding venues, floral arrangements, and meet our dedicated wedding planners at this exclusive showcase evening.</p>
+                <div class="ev-meta">
+                  <div class="ev-meta-row"><i class="fa-regular fa-clock"></i><span><strong>Nov 15, 2025</strong> · 4:00 PM – 9:00 PM</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-location-dot"></i><span><strong>Terrace Gardens</strong> · Level 7</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-users"></i><span><strong>120 seats</strong> available</span></div>
+                </div>
+                <div class="ev-seats-bar">
+                  <div class="ev-seats-text"><span>Seats Booked</span><strong>78 / 120</strong></div>
+                  <div class="ev-progress-track"><div class="ev-progress-fill" style="width:65%"></div></div>
+                </div>
+                <div class="ev-footer">
+                  <div><div class="ev-price-label">Per Couple</div><div class="ev-price">₹4,500 <span>/ couple</span></div></div>
+                  <button class="ev-btn-register" onclick="evOpenModal('Royal Garden Wedding Showcase','fa-heart','Nov 15, 2025 · 4:00 PM',4500)">Register</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conference -->
+            <div class="ev-card" data-category="conference">
+              <span class="ev-badge ev-badge-upcoming">Upcoming</span>
+              <div class="ev-visual">
+                <div class="ev-visual-bg" style="background:linear-gradient(135deg,#0a1820 0%,#060d16 100%)"></div>
+                <div class="ev-visual-accent" style="--ev-accent:rgba(126,184,212,.15)"></div>
+                <div class="ev-icon-wrap" style="background:rgba(126,184,212,.1);border-color:rgba(126,184,212,.2);color:#7eb8d4"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="ev-date-badge"><div class="ev-date-day">22</div><div class="ev-date-mon">Oct</div></div>
+              </div>
+              <div class="ev-body">
+                <div class="ev-category">Business Conference</div>
+                <div class="ev-name">Hospitality Leadership Summit</div>
+                <p class="ev-desc">A two-day conference bringing together industry leaders, innovators, and entrepreneurs to discuss the future of luxury hospitality.</p>
+                <div class="ev-meta">
+                  <div class="ev-meta-row"><i class="fa-regular fa-clock"></i><span><strong>Oct 22–23, 2025</strong> · 9:00 AM</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-location-dot"></i><span><strong>Windsor Hall</strong> · Level 2</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-users"></i><span><strong>200 seats</strong> available</span></div>
+                </div>
+                <div class="ev-seats-bar">
+                  <div class="ev-seats-text"><span>Seats Booked</span><strong>134 / 200</strong></div>
+                  <div class="ev-progress-track"><div class="ev-progress-fill" style="width:67%;background:linear-gradient(90deg,#4a7a9b,#7eb8d4)"></div></div>
+                </div>
+                <div class="ev-footer">
+                  <div><div class="ev-price-label">Per Delegate</div><div class="ev-price">₹12,000 <span>/ person</span></div></div>
+                  <button class="ev-btn-register" onclick="evOpenModal('Hospitality Leadership Summit','fa-briefcase','Oct 22–23, 2025 · 9:00 AM',12000)">Register</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diwali -->
+            <div class="ev-card" data-category="cultural">
+              <span class="ev-badge ev-badge-limited">Limited Seats</span>
+              <div class="ev-visual">
+                <div class="ev-visual-bg" style="background:linear-gradient(135deg,#1a1500 0%,#0d0c00 100%)"></div>
+                <div class="ev-visual-accent" style="--ev-accent:rgba(255,165,0,.18)"></div>
+                <div class="ev-icon-wrap" style="background:rgba(255,165,0,.1);border-color:rgba(255,165,0,.2);color:#ffa500"><i class="fa-solid fa-fire"></i></div>
+                <div class="ev-date-badge"><div class="ev-date-day">20</div><div class="ev-date-mon">Oct</div></div>
+              </div>
+              <div class="ev-body">
+                <div class="ev-category">Cultural Celebration</div>
+                <div class="ev-name">Diwali Grand Celebration</div>
+                <p class="ev-desc">Immerse yourself in the Festival of Lights with traditional performances, grand fireworks, authentic cuisine, and a glamorous gala dinner.</p>
+                <div class="ev-meta">
+                  <div class="ev-meta-row"><i class="fa-regular fa-clock"></i><span><strong>Oct 20, 2025</strong> · 6:00 PM – 1:00 AM</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-location-dot"></i><span><strong>Rooftop Pavilion</strong> · Level 12</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-users"></i><span><strong>Only 22 seats</strong> remaining</span></div>
+                </div>
+                <div class="ev-seats-bar">
+                  <div class="ev-seats-text"><span>Seats Booked</span><strong>228 / 250</strong></div>
+                  <div class="ev-progress-track"><div class="ev-progress-fill" style="width:91%;background:linear-gradient(90deg,#b85c00,#ffa500)"></div></div>
+                </div>
+                <div class="ev-footer">
+                  <div><div class="ev-price-label">Per Person</div><div class="ev-price">₹8,500 <span>/ person</span></div></div>
+                  <button class="ev-btn-register" onclick="evOpenModal('Diwali Grand Celebration','fa-fire','Oct 20, 2025 · 6:00 PM',8500)">Register</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gala Dinner -->
+            <div class="ev-card" data-category="gala">
+              <span class="ev-badge ev-badge-upcoming">Upcoming</span>
+              <div class="ev-visual">
+                <div class="ev-visual-bg" style="background:linear-gradient(135deg,#18130a 0%,#0e0d08 100%)"></div>
+                <div class="ev-visual-accent" style="--ev-accent:rgba(201,169,110,.2)"></div>
+                <div class="ev-icon-wrap"><i class="fa-solid fa-utensils"></i></div>
+                <div class="ev-date-badge"><div class="ev-date-day">08</div><div class="ev-date-mon">Nov</div></div>
+              </div>
+              <div class="ev-body">
+                <div class="ev-category">Gala Dinner</div>
+                <div class="ev-name">Maharaja's Table — Exclusive Dinner</div>
+                <p class="ev-desc">A 7-course royal banquet inspired by Rajputana cuisine, prepared by our Michelin-trained executive chef with rare vintage wines.</p>
+                <div class="ev-meta">
+                  <div class="ev-meta-row"><i class="fa-regular fa-clock"></i><span><strong>Nov 8, 2025</strong> · 7:30 PM</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-location-dot"></i><span><strong>Royal Dining Room</strong> · Level 1</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-users"></i><span><strong>40 guests</strong> max — intimate setting</span></div>
+                </div>
+                <div class="ev-seats-bar">
+                  <div class="ev-seats-text"><span>Seats Booked</span><strong>28 / 40</strong></div>
+                  <div class="ev-progress-track"><div class="ev-progress-fill" style="width:70%"></div></div>
+                </div>
+                <div class="ev-footer">
+                  <div><div class="ev-price-label">Per Cover</div><div class="ev-price">₹22,000 <span>/ person</span></div></div>
+                  <button class="ev-btn-register" onclick="evOpenModal(`Maharaja's Table — Exclusive Dinner`,'fa-utensils','Nov 8, 2025 · 7:30 PM',22000)">Reserve</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Birthday -->
+            <div class="ev-card" data-category="celebration">
+              <span class="ev-badge ev-badge-popular">Popular</span>
+              <div class="ev-visual">
+                <div class="ev-visual-bg" style="background:linear-gradient(135deg,#0a1a12 0%,#060e09 100%)"></div>
+                <div class="ev-visual-accent" style="--ev-accent:rgba(92,184,138,.15)"></div>
+                <div class="ev-icon-wrap" style="background:rgba(92,184,138,.1);border-color:rgba(92,184,138,.2);color:#5cb88a"><i class="fa-solid fa-cake-candles"></i></div>
+                <div class="ev-date-badge"><div class="ev-date-day">—</div><div class="ev-date-mon">Any</div></div>
+              </div>
+              <div class="ev-body">
+                <div class="ev-category">Private Celebration</div>
+                <div class="ev-name">Private Birthday Celebration</div>
+                <p class="ev-desc">Make your special day extraordinary with our bespoke birthday celebration packages — custom décor, dedicated butler, and personalised menus.</p>
+                <div class="ev-meta">
+                  <div class="ev-meta-row"><i class="fa-regular fa-clock"></i><span><strong>Flexible dates</strong> · 4 hours min.</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-location-dot"></i><span><strong>Private Dining Suite</strong> or Terrace</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-users"></i><span><strong>10–80 guests</strong> · fully customisable</span></div>
+                </div>
+                <div class="ev-seats-bar">
+                  <div class="ev-seats-text"><span>Availability</span><strong>5 dates open</strong></div>
+                  <div class="ev-progress-track"><div class="ev-progress-fill" style="width:40%;background:linear-gradient(90deg,#2a6a4a,#5cb88a)"></div></div>
+                </div>
+                <div class="ev-footer">
+                  <div><div class="ev-price-label">Starting From</div><div class="ev-price">₹35,000 <span>/ event</span></div></div>
+                  <button class="ev-btn-register" onclick="evOpenModal('Private Birthday Celebration','fa-cake-candles','Flexible Date',35000)">Enquire</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Corporate - Sold Out -->
+            <div class="ev-card" data-category="conference">
+              <span class="ev-badge ev-badge-soldout">Sold Out</span>
+              <div class="ev-visual" style="opacity:.65">
+                <div class="ev-visual-bg" style="background:linear-gradient(135deg,#141414 0%,#0a0a0a 100%)"></div>
+                <div class="ev-icon-wrap" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06);color:#3d5470"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="ev-date-badge"><div class="ev-date-day">05</div><div class="ev-date-mon">Oct</div></div>
+              </div>
+              <div class="ev-body">
+                <div class="ev-category">Corporate Event</div>
+                <div class="ev-name">Annual Investors Symposium</div>
+                <p class="ev-desc">An exclusive by-invitation symposium for high-net-worth investors and portfolio managers.</p>
+                <div class="ev-meta">
+                  <div class="ev-meta-row"><i class="fa-regular fa-clock"></i><span><strong>Oct 5, 2025</strong> · 10:00 AM</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-location-dot"></i><span><strong>Windsor Hall</strong> · Level 2</span></div>
+                  <div class="ev-meta-row"><i class="fa-solid fa-users"></i><span style="color:#e07878"><strong>Fully Booked</strong></span></div>
+                </div>
+                <div class="ev-seats-bar">
+                  <div class="ev-seats-text"><span>Seats Booked</span><strong>150 / 150</strong></div>
+                  <div class="ev-progress-track"><div class="ev-progress-fill" style="width:100%;background:linear-gradient(90deg,#e07878,#e09090)"></div></div>
+                </div>
+                <div class="ev-footer">
+                  <div><div class="ev-price-label">Per Delegate</div><div class="ev-price">₹25,000 <span>/ person</span></div></div>
+                  <button class="ev-btn-register disabled" disabled>Sold Out</button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /ev-grid -->
+        </div><!-- /ev-wrap -->
+
+        <!-- PACKAGES -->
+        <div class="ev-pkg-section" id="ev-pkg-section">
+          <div class="ev-pkg-header">
+            <div class="ev-section-label" style="justify-content:center">Event Packages</div>
+            <h2 class="ev-section-title" style="text-align:center">Choose Your <em>Perfect Package</em></h2>
+            <p class="ev-section-sub">Tailored packages for every occasion — from intimate gatherings to grand celebrations. All packages include dedicated event staff.</p>
+          </div>
+          <div class="ev-pkg-grid">
+            <!-- Silver -->
+            <div class="ev-pkg-card">
+              <div class="ev-pkg-icon"><i class="fa-solid fa-star"></i></div>
+              <div class="ev-pkg-name">Silver</div>
+              <div class="ev-pkg-sub">Perfect for intimate gatherings</div>
+              <div class="ev-pkg-price">₹75,000</div>
+              <div class="ev-pkg-per">per event · up to 50 guests</div>
+              <ul class="ev-pkg-features">
+                <li><i class="fa-solid fa-check"></i>Venue for 4 hours</li>
+                <li><i class="fa-solid fa-check"></i>Basic floral décor</li>
+                <li><i class="fa-solid fa-check"></i>Welcome drinks &amp; canapes</li>
+                <li><i class="fa-solid fa-check"></i>1 Dedicated event coordinator</li>
+                <li><i class="fa-solid fa-check"></i>Standard A/V setup</li>
+                <li class="ev-excluded"><i class="fa-solid fa-xmark"></i>Photography included</li>
+                <li class="ev-excluded"><i class="fa-solid fa-xmark"></i>Live entertainment</li>
+                <li class="ev-excluded"><i class="fa-solid fa-xmark"></i>Multi-course dining</li>
+              </ul>
+              <button class="ev-btn-pkg ev-btn-pkg-outline" onclick="evOpenModal('Silver Package','fa-calendar-star','Custom Date — Contact to Schedule',75000)">Get Started</button>
+            </div>
+            <!-- Gold -->
+            <div class="ev-pkg-card popular">
+              <div class="ev-popular-tag">Most Popular</div>
+              <div class="ev-pkg-icon"><i class="fa-solid fa-crown"></i></div>
+              <div class="ev-pkg-name">Gold</div>
+              <div class="ev-pkg-sub">The quintessential luxury experience</div>
+              <div class="ev-pkg-price">₹1,80,000</div>
+              <div class="ev-pkg-per">per event · up to 150 guests</div>
+              <ul class="ev-pkg-features">
+                <li><i class="fa-solid fa-check"></i>Venue for 8 hours</li>
+                <li><i class="fa-solid fa-check"></i>Premium floral &amp; décor</li>
+                <li><i class="fa-solid fa-check"></i>Cocktail reception + 5-course dinner</li>
+                <li><i class="fa-solid fa-check"></i>2 Dedicated coordinators</li>
+                <li><i class="fa-solid fa-check"></i>Professional A/V &amp; lighting</li>
+                <li><i class="fa-solid fa-check"></i>Professional photography (4 hrs)</li>
+                <li><i class="fa-solid fa-check"></i>Live music duo</li>
+                <li class="ev-excluded"><i class="fa-solid fa-xmark"></i>Full band / orchestra</li>
+              </ul>
+              <button class="ev-btn-pkg ev-btn-pkg-gold" onclick="evOpenModal('Gold Package','fa-crown','Custom Date — Contact to Schedule',180000)">Reserve Now</button>
+            </div>
+            <!-- Platinum -->
+            <div class="ev-pkg-card">
+              <div class="ev-pkg-icon"><i class="fa-solid fa-gem"></i></div>
+              <div class="ev-pkg-name">Platinum</div>
+              <div class="ev-pkg-sub">The ultimate grand affair</div>
+              <div class="ev-pkg-price">₹4,50,000</div>
+              <div class="ev-pkg-per">per event · up to 400 guests</div>
+              <ul class="ev-pkg-features">
+                <li><i class="fa-solid fa-check"></i>Grand Ballroom for 12 hours</li>
+                <li><i class="fa-solid fa-check"></i>Bespoke floral &amp; luxury décor</li>
+                <li><i class="fa-solid fa-check"></i>Champagne reception + 7-course dining</li>
+                <li><i class="fa-solid fa-check"></i>Full dedicated event team</li>
+                <li><i class="fa-solid fa-check"></i>Cinema-grade A/V &amp; pyrotechnics</li>
+                <li><i class="fa-solid fa-check"></i>Full-day photography &amp; videography</li>
+                <li><i class="fa-solid fa-check"></i>Live orchestra or headline artist</li>
+                <li><i class="fa-solid fa-check"></i>Presidential Suite for hosts</li>
+              </ul>
+              <button class="ev-btn-pkg ev-btn-pkg-outline" onclick="evOpenModal('Platinum Package','fa-gem','Custom Date — Contact to Schedule',450000)">Enquire</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- REGISTRATION MODAL -->
+        <div class="ev-modal-overlay" id="evRegModal">
+          <div class="ev-modal">
+            <div class="ev-modal-head">
+              <div>
+                <div class="ev-modal-pretitle">Event Registration</div>
+                <h3 id="evModalTitle">Event Name</h3>
+              </div>
+              <button class="ev-modal-close" onclick="evCloseModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="ev-modal-body">
+              <div class="ev-sum-card">
+                <div class="ev-sum-icon"><i id="evModalIcon" class="fa-solid fa-calendar-check"></i></div>
+                <div>
+                  <div class="ev-sum-name" id="evModalSumName">—</div>
+                  <div class="ev-sum-date" id="evModalSumDate">—</div>
+                </div>
+              </div>
+              <div class="ev-form-row">
+                <div class="ev-form-group"><label>First Name *</label><input type="text" id="evFName" placeholder="Arjun"/></div>
+                <div class="ev-form-group"><label>Last Name *</label><input type="text" id="evLName" placeholder="Sharma"/></div>
+              </div>
+              <div class="ev-form-group"><label>Email Address *</label><input type="email" id="evEmail" placeholder="arjun@example.com"/></div>
+              <div class="ev-form-row">
+                <div class="ev-form-group"><label>Phone Number *</label><input type="tel" id="evPhone" placeholder="+91 98765 43210"/></div>
+                <div class="ev-form-group">
+                  <label>Number of Guests *</label>
+                  <select id="evGuests" onchange="evUpdateFee()">
+                    <option value="1">1 Person</option>
+                    <option value="2">2 Persons</option>
+                    <option value="3">3 Persons</option>
+                    <option value="4">4 Persons</option>
+                    <option value="5">5 Persons</option>
+                    <option value="6">6+ Persons</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ev-form-group"><label>Special Requirements</label><textarea id="evNotes" placeholder="Dietary needs, accessibility, or any special requests..."></textarea></div>
+              <div class="ev-fee-box">
+                <div class="ev-fee-row"><span id="evFeeBase">Event fee (1 person)</span><span id="evFeePriceBase">₹0</span></div>
+                <div class="ev-fee-row"><span>GST (18%)</span><span id="evFeeTax">₹0</span></div>
+                <div class="ev-fee-row"><span>Convenience fee</span><span>₹250</span></div>
+                <div class="ev-fee-row ev-total"><span>Total Payable</span><span id="evFeeTotal">₹0</span></div>
+              </div>
+              <div class="ev-modal-actions">
+                <button class="ev-btn-cancel" onclick="evCloseModal()">Cancel</button>
+                <button class="ev-btn-confirm" onclick="evSubmitReg()">
+                  <i class="fa-solid fa-lock" style="margin-right:.45rem;font-size:.78rem"></i>Confirm &amp; Pay
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUCCESS MODAL -->
+        <div class="ev-modal-overlay" id="evSuccessModal">
+          <div class="ev-success-modal">
+            <div class="ev-success-icon"><i class="fa-solid fa-check"></i></div>
+            <div class="ev-success-title">Registration Confirmed!</div>
+            <p class="ev-success-msg">Your seat has been secured. A confirmation email with event details and your digital ticket has been sent to your inbox.</p>
+            <div class="ev-booking-ref">
+              <small>Booking Reference</small>
+              <span id="evBookingRef">GH-2025-XXXX</span>
+            </div>
+            <button class="ev-btn-primary" style="width:100%" onclick="evCloseSuccess()">
+              <i class="fa-solid fa-calendar-check" style="margin-right:.5rem"></i> Back to Events
+            </button>
+          </div>
+        </div>
+
+        <script>
+          // ── Events page JS (scoped with ev prefix) ──
+          let evCurPrice = 0;
+
+          function evFilter(cat, btn) {
+            document.querySelectorAll('.ev-filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.ev-card').forEach(card => {
+              card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+            });
+          }
+
+          function evOpenModal(name, icon, date, price) {
+            evCurPrice = price;
+            document.getElementById('evModalTitle').textContent = name;
+            document.getElementById('evModalSumName').textContent = name;
+            document.getElementById('evModalSumDate').textContent = date;
+            document.getElementById('evModalIcon').className = 'fa-solid ' + icon;
+            document.getElementById('evGuests').value = '1';
+            evUpdateFee();
+            document.getElementById('evRegModal').classList.add('open');
+          }
+
+          function evCloseModal() {
+            document.getElementById('evRegModal').classList.remove('open');
+          }
+
+          function evCloseSuccess() {
+            document.getElementById('evSuccessModal').classList.remove('open');
+          }
+
+          function evUpdateFee() {
+            const g = parseInt(document.getElementById('evGuests').value) || 1;
+            const base = evCurPrice * g;
+            const tax  = Math.round(base * 0.18);
+            const total = base + tax + 250;
+            document.getElementById('evFeeBase').textContent = `Event fee (${g} person${g>1?'s':''})`;
+            document.getElementById('evFeePriceBase').textContent = '₹' + base.toLocaleString('en-IN');
+            document.getElementById('evFeeTax').textContent = '₹' + tax.toLocaleString('en-IN');
+            document.getElementById('evFeeTotal').textContent = '₹' + total.toLocaleString('en-IN');
+          }
+
+          function evSubmitReg() {
+            const fn = document.getElementById('evFName').value.trim();
+            const ln = document.getElementById('evLName').value.trim();
+            const em = document.getElementById('evEmail').value.trim();
+            const ph = document.getElementById('evPhone').value.trim();
+            if (!fn || !ln || !em || !ph) {
+              // reuse dashboard toast if available
+              if (typeof showToast === 'function') showToast('Please fill in all required fields.', 'error');
+              return;
+            }
+            const ref = 'GH-2025-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('evBookingRef').textContent = ref;
+            evCloseModal();
+            setTimeout(() => document.getElementById('evSuccessModal').classList.add('open'), 200);
+            ['evFName','evLName','evEmail','evPhone','evNotes'].forEach(id => document.getElementById(id).value = '');
+          }
+
+          // close on backdrop click
+          document.getElementById('evRegModal').addEventListener('click', function(e) { if(e.target===this) evCloseModal(); });
+          document.getElementById('evSuccessModal').addEventListener('click', function(e) { if(e.target===this) evCloseSuccess(); });
+        </script>
+
+      </section>
+
+    </div><!-- end page-container -->
+  </main>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Add Room</h3>
+        <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+
+  <script>
+    /* ── Session guard & user info ── */
+    (function () {
+      const sess =
+        JSON.parse(localStorage.getItem('gh_session') || 'null') ||
+        JSON.parse(sessionStorage.getItem('gh_session') || 'null');
+
+      // No session → go back to login
+      if (!sess) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Populate sidebar footer
+      const name  = sess.name  || 'User';
+      const role  = sess.role  || 'Staff';
+      const first = name.split(' ')[0];
+
+      document.getElementById('user-avatar').textContent = name[0].toUpperCase();
+      document.getElementById('user-name').textContent   = name;
+      document.getElementById('user-role').textContent   = role;
+
+      // Dynamic greeting based on time
+      const hr = new Date().getHours();
+      const greet =

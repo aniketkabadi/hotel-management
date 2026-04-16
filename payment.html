@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grandeur Hotel — Secure Payment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:       #c9a96e;
+      --gold-lt:    #e0c48a;
+      --gold-dk:    #8a6d3f;
+      --gold-glow:  rgba(201,169,110,.18);
+      --deep:       #060c14;
+      --navy:       #0a1420;
+      --card:       #0f1c2b;
+      --card2:      #132030;
+      --border:     rgba(201,169,110,.13);
+      --border-h:   rgba(201,169,110,.3);
+      --text:       #eef2f8;
+      --muted:      #7a8fa8;
+      --dim:        #3d5470;
+      --green:      #5cb88a;
+      --red:        #e07070;
+      --ease:       0.28s cubic-bezier(0.4,0,0.2,1);
+      --font-d:     'Cormorant Garamond', serif;
+      --font-b:     'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-b); background: var(--deep); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999;
+      opacity: .4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(9,16,28,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-symbol {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      border-radius: 9px; display: grid; place-items: center;
+      font-size: 16px; color: var(--deep);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+    .nav-title { font-family: var(--font-d); font-size: 1.45rem; font-weight: 600; color: var(--gold-lt); letter-spacing: .06em; }
+    .nav-secure { display: flex; align-items: center; gap: .5rem; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+    .nav-secure i { font-size: .7rem; }
+    .btn-back {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .5rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); font-weight: 500;
+      transition: all var(--ease);
+    }
+    .btn-back:hover { border-color: var(--border-h); color: var(--gold); }
+
+    /* ─── MAIN LAYOUT ─── */
+    .payment-page {
+      min-height: 100vh;
+      padding: 7rem 4rem 4rem;
+      position: relative;
+    }
+    .payment-page-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 20%, rgba(201,169,110,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 80% 80%, rgba(30,80,160,.06) 0%, transparent 55%),
+        linear-gradient(160deg, #050b12 0%, #09162a 50%, #060d16 100%);
+    }
+    .payment-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 2rem; position: relative; z-index: 1;
+    }
+
+    /* ─── PAGE TITLE ─── */
+    .page-heading {
+      grid-column: 1 / -1;
+      margin-bottom: .5rem;
+      animation: fade-up .7s ease both;
+    }
+    @keyframes fade-up { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: .8rem;
+    }
+    .page-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    .page-heading h1 { font-family: var(--font-d); font-size: 2.6rem; font-weight: 300; }
+    .page-heading h1 em { font-style: italic; color: var(--gold-lt); }
+    .step-trail {
+      display: flex; align-items: center; gap: .8rem;
+      margin-top: 1.4rem;
+      animation: fade-up .7s ease .1s both;
+    }
+    .step {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--dim); font-weight: 500;
+    }
+    .step.active { color: var(--gold); }
+    .step.done { color: var(--green); }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid currentColor;
+      display: grid; place-items: center;
+      font-size: .6rem; font-weight: 700;
+    }
+    .step.done .step-num { background: var(--green); border-color: var(--green); color: var(--deep); }
+    .step-sep { width: 36px; height: 1px; background: var(--border); }
+
+    /* ─── LEFT PANEL ─── */
+    .payment-left { animation: fade-up .7s ease .15s both; }
+
+    /* Payment Method Tabs */
+    .method-tabs {
+      display: flex; gap: .6rem;
+      margin-bottom: 1.5rem;
+    }
+    .method-tab {
+      flex: 1; padding: .8rem .6rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      cursor: pointer; transition: all var(--ease);
+      font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); font-weight: 600;
+    }
+    .method-tab i { font-size: 1.1rem; color: var(--muted); transition: color var(--ease); }
+    .method-tab:hover { border-color: var(--border-h); color: var(--text); }
+    .method-tab:hover i { color: var(--gold-lt); }
+    .method-tab.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .method-tab.active i { color: var(--gold); }
+
+    /* Card Form */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-section-title {
+      font-family: var(--font-d);
+      font-size: 1.15rem; font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .form-section-title i { color: var(--gold); font-size: .9rem; }
+
+    /* Credit card visual */
+    .card-visual {
+      width: 100%; aspect-ratio: 1.586;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d1e30 0%, #162840 40%, #0a1520 100%);
+      border: 1px solid rgba(201,169,110,.2);
+      padding: 1.6rem;
+      position: relative; overflow: hidden;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,.5);
+      transition: all .4s ease;
+    }
+    .card-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(201,169,110,.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(30,80,160,.12) 0%, transparent 60%);
+    }
+    .card-visual-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .card-chip {
+      width: 42px; height: 32px;
+      background: linear-gradient(135deg, var(--gold-lt), var(--gold));
+      border-radius: 6px; position: relative; z-index: 1;
+      margin-bottom: 1.4rem;
+    }
+    .card-chip::before {
+      content: '';
+      position: absolute; inset: 4px;
+      border: 1px solid rgba(0,0,0,.2);
+      border-radius: 3px;
+    }
+    .card-number-display {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem; letter-spacing: .2em;
+      color: var(--text); position: relative; z-index: 1;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,.6);
+    }
+    .card-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      position: relative; z-index: 1;
+    }
+    .card-label-s { font-size: .55rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: .2rem; }
+    .card-value-s { font-size: .82rem; font-weight: 500; color: var(--text); letter-spacing: .05em; }
+    .card-network {
+      display: flex; gap: -8px;
+    }
+    .card-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      opacity: .8;
+    }
+    .card-circle-1 { background: #EB001B; margin-right: -12px; }
+    .card-circle-2 { background: #F79E1B; }
+
+    /* Form Fields */
+    .field-group { margin-bottom: 1.2rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field-row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
+    label {
+      display: block;
+      font-size: .65rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); font-weight: 600; margin-bottom: .5rem;
+    }
+    .input-wrap { position: relative; }
+    .input-wrap i {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      color: var(--dim); font-size: .8rem;
+      pointer-events: none; transition: color var(--ease);
+    }
+    input, select {
+      width: 100%; padding: .8rem 1rem .8rem 2.6rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: var(--font-b);
+      font-size: .88rem; color: var(--text);
+      outline: none;
+      transition: all var(--ease);
+      appearance: none;
+    }
+    input::placeholder { color: var(--dim); }
+    input:focus, select:focus {
+      border-color: var(--gold);
+      background: rgba(201,169,110,.04);
+      box-shadow: 0 0 0 3px rgba(201,169,110,.08);
+    }
+    input:focus + i, .input-wrap:has(input:focus) i { color: var(--gold); }
+    .input-icon-right {
+      position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+      color: var(--dim); font-size: .8rem;
+    }
+    select { padding-left: 2.6rem; cursor: pointer; }
+
+    /* UPI Panel */
+    .upi-panel { display: none; }
+    .upi-panel.active { display: block; }
+    .card-panel { display: block; }
+    .card-panel.hidden { display: none; }
+
+    .upi-apps {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem;
+      margin-bottom: 1.5rem;
+    }
+    .upi-app {
+      padding: 1rem .6rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      cursor: pointer; transition: all var(--ease);
+      text-align: center;
+    }
+    .upi-app:hover { border-color: var(--border-h); transform: translateY(-2px); }
+    .upi-app.selected { border-color: var(--gold); background: var(--gold-glow); }
+    .upi-app-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.4rem;
+    }
+    .upi-app-name { font-size: .65rem; color: var(--muted); font-weight: 500; }
+    .upi-id-field { margin-top: .5rem; }
+
+    /* Net Banking */
+    .netbank-panel { display: none; }
+    .netbank-panel.active { display: block; }
+    .bank-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .8rem;
+      margin-bottom: 1.2rem;
+    }
+    .bank-item {
+      padding: .9rem 1rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; gap: .8rem;
+      cursor: pointer; transition: all var(--ease);
+      font-size: .82rem;
+    }
+    .bank-item:hover { border-color: var(--border-h); }
+    .bank-item.selected { border-color: var(--gold); background: var(--gold-glow); color: var(--gold-lt); }
+    .bank-icon { font-size: 1.2rem; color: var(--gold); }
+
+    /* Wallet Panel */
+    .wallet-panel { display: none; }
+    .wallet-panel.active { display: block; }
+    .wallet-list {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem;
+    }
+    .wallet-item {
+      padding: 1rem .8rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: .6rem;
+      cursor: pointer; transition: all var(--ease); text-align: center;
+    }
+    .wallet-item:hover { border-color: var(--border-h); transform: translateY(-2px); }
+    .wallet-item.selected { border-color: var(--gold); background: var(--gold-glow); }
+    .wallet-icon { font-size: 1.6rem; }
+    .wallet-name { font-size: .68rem; color: var(--muted); font-weight: 500; }
+
+    /* Security Badges */
+    .security-strip {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      padding: 1rem 1.5rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .sec-badge {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--green); font-weight: 600;
+    }
+    .sec-badge i { font-size: .7rem; }
+    .sec-sep { width: 1px; height: 16px; background: var(--border); }
+
+    /* Pay Button */
+    .btn-pay {
+      width: 100%;
+      padding: 1.1rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      border: none; border-radius: 10px;
+      font-family: var(--font-b);
+      font-size: .88rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--deep); font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(201,169,110,.3);
+      transition: all var(--ease);
+      display: flex; align-items: center; justify-content: center; gap: .8rem;
+    }
+    .btn-pay:hover { filter: brightness(1.1); box-shadow: 0 0 50px rgba(201,169,110,.45); transform: translateY(-1px); }
+    .btn-pay:active { transform: translateY(0); }
+    .btn-pay.loading {
+      opacity: .7; pointer-events: none;
+    }
+
+    /* ─── RIGHT PANEL: ORDER SUMMARY ─── */
+    .payment-right { animation: fade-up .7s ease .2s both; }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      position: sticky; top: 7rem;
+    }
+    .summary-header {
+      padding: 1.6rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--card2) 0%, var(--card) 100%);
+    }
+    .summary-room-badge {
+      font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: .5rem;
+    }
+    .summary-room-name {
+      font-family: var(--font-d);
+      font-size: 1.5rem; font-weight: 400; margin-bottom: 1rem;
+    }
+    .summary-dates {
+      display: flex; gap: 1rem;
+    }
+    .summary-date {
+      flex: 1; padding: .8rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .summary-date-label { font-size: .58rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+    .summary-date-val { font-size: .88rem; font-weight: 500; }
+
+    .summary-body { padding: 1.5rem 1.8rem; }
+
+    .summary-guest-row {
+      display: flex; align-items: center; gap: .8rem;
+      padding: 1rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .guest-avatar {
+      width: 38px; height: 38px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-h);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: var(--font-d); font-size: 1rem; color: var(--gold-lt);
+    }
+    .guest-name-s { font-size: .85rem; font-weight: 500; }
+    .guest-info-s { font-size: .7rem; color: var(--muted); margin-top: 1px; }
+
+    .bill-rows { margin-bottom: 1.2rem; }
+    .bill-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .6rem 0;
+      font-size: .84rem;
+    }
+    .bill-row + .bill-row { border-top: 1px solid rgba(201,169,110,.06); }
+    .bill-row-label { color: var(--muted); }
+    .bill-row-val { font-weight: 500; }
+    .bill-row.discount .bill-row-val { color: var(--green); }
+    .bill-total {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 0 0;
+      border-top: 1px solid var(--border);
+      margin-top: .4rem;
+    }
+    .bill-total-label {
+      font-family: var(--font-d); font-size: 1rem; font-weight: 400;
+    }
+    .bill-total-val {
+      font-family: var(--font-d); font-size: 1.8rem; font-weight: 600; color: var(--gold-lt);
+    }
+
+    /* Promo code */
+    .promo-row {
+      display: flex; gap: .6rem;
+      margin: 1.2rem 0;
+    }
+    .promo-row input {
+      flex: 1; padding: .7rem 1rem;
+      font-size: .82rem;
+    }
+    .btn-promo {
+      padding: .7rem 1.2rem;
+      border: 1px solid var(--border-h);
+      border-radius: 9px;
+      font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; cursor: pointer;
+      background: var(--gold-glow);
+      transition: all var(--ease);
+      white-space: nowrap;
+    }
+    .btn-promo:hover { background: rgba(201,169,110,.2); }
+
+    .includes-row {
+      padding: 1rem;
+      background: rgba(92,184,138,.05);
+      border: 1px solid rgba(92,184,138,.15);
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+    .includes-title { font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--green); font-weight: 600; margin-bottom: .6rem; }
+    .includes-list { display: flex; flex-direction: column; gap: .35rem; }
+    .inc-item { display: flex; align-items: center; gap: .5rem; font-size: .75rem; color: var(--muted); }
+    .inc-item i { color: var(--green); font-size: .65rem; }
+
+    /* ─── SUCCESS STATE ─── */
+    .success-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(6,12,20,.95);
+      backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center;
+      animation: fade-in .4s ease;
+    }
+    @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
+    .success-overlay.show { display: flex; }
+    .success-box {
+      text-align: center; max-width: 480px;
+      padding: 3rem 2rem;
+      animation: pop-up .5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+    @keyframes pop-up { from { opacity:0; transform:scale(.8) translateY(20px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    .success-icon {
+      width: 90px; height: 90px;
+      background: rgba(92,184,138,.12);
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 2.2rem; color: var(--green);
+      margin: 0 auto 1.8rem;
+      animation: pulse-green 2s ease-in-out infinite;
+    }
+    @keyframes pulse-green { 0%,100%{box-shadow:0 0 0 0 rgba(92,184,138,.3);} 50%{box-shadow:0 0 0 20px rgba(92,184,138,0);} }
+    .success-title { font-family: var(--font-d); font-size: 2.5rem; font-weight: 300; margin-bottom: .5rem; }
+    .success-title em { color: var(--gold-lt); font-style: italic; }
+    .success-sub { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 2rem; }
+    .success-booking-id {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .7rem 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--border-h);
+      border-radius: 8px;
+      font-size: .78rem; color: var(--gold-lt);
+      letter-spacing: .08em;
+      margin-bottom: 2rem;
+    }
+    .success-actions { display: flex; gap: 1rem; justify-content: center; }
+    .btn-success-primary {
+      padding: .8rem 2rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dk));
+      border: none; border-radius: 8px;
+      font-family: var(--font-b);
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--deep); font-weight: 700; cursor: pointer;
+      transition: all var(--ease);
+    }
+    .btn-success-primary:hover { filter: brightness(1.1); }
+    .btn-success-sec {
+      padding: .8rem 2rem;
+      background: transparent;
+      border: 1px solid var(--border-h); border-radius: 8px;
+      font-family: var(--font-b);
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; cursor: pointer;
+      transition: all var(--ease);
+    }
+    .btn-success-sec:hover { background: var(--gold-glow); }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:900px) {
+      nav { padding: 1rem 1.5rem; }
+      .payment-page { padding: 6rem 1.5rem 3rem; }
+      .payment-grid { grid-template-columns: 1fr; }
+      .payment-right { order: -1; }
+      .summary-card { position: static; }
+      .upi-apps { grid-template-columns: repeat(2, 1fr); }
+      .wallet-list { grid-template-columns: 1fr 1fr; }
+      .security-strip { flex-wrap: wrap; gap: .8rem; }
+    }
+    @media(max-width:500px) {
+      .field-row, .field-row-3 { grid-template-columns: 1fr; }
+      .bank-list { grid-template-columns: 1fr; }
+      .step-trail { flex-wrap: wrap; gap: .4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-symbol">✦</div>
+      <div class="nav-title">Grandeur</div>
+    </div>
+    <div class="nav-secure"><i class="fa-solid fa-lock"></i> Secure Checkout</div>
+    <a href="home.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </nav>
+
+  <div class="payment-page-bg"></div>
+
+  <div class="payment-page">
+    <div class="payment-grid">
+
+      <!-- PAGE HEADING -->
+      <div class="page-heading">
+        <div class="page-eyebrow">Step 3 of 3</div>
+        <h1>Complete Your <em>Reservation</em></h1>
+        <div class="step-trail">
+          <div class="step done"><div class="step-num"><i class="fa-solid fa-check" style="font-size:.55rem"></i></div> Room Selected</div>
+          <div class="step-sep"></div>
+          <div class="step done"><div class="step-num"><i class="fa-solid fa-check" style="font-size:.55rem"></i></div> Details Confirmed</div>
+          <div class="step-sep"></div>
+          <div class="step active"><div class="step-num">3</div> Secure Payment</div>
+        </div>
+      </div>
+
+      <!-- LEFT: PAYMENT FORM -->
+      <div class="payment-left">
+
+        <!-- Payment Method Tabs -->
+        <div class="method-tabs">
+          <div class="method-tab active" data-method="card">
+            <i class="fa-regular fa-credit-card"></i>
+            Card
+          </div>
+          <div class="method-tab" data-method="upi">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            UPI
+          </div>
+          <div class="method-tab" data-method="netbank">
+            <i class="fa-solid fa-building-columns"></i>
+            Net Banking
+          </div>
+          <div class="method-tab" data-method="wallet">
+            <i class="fa-solid fa-wallet"></i>
+            Wallet
+          </div>
+        </div>
+
+        <!-- ── CARD PANEL ── -->
+        <div class="card-panel" id="panel-card">
+          <div class="form-card">
+            <div class="form-section-title"><i class="fa-regular fa-credit-card"></i> Card Details</div>
+
+            <!-- Credit Card Visual -->
+            <div class="card-visual" id="card-visual">
+              <div class="card-visual-pattern"></div>
+              <div class="card-chip"></div>
+              <div class="card-number-display" id="card-number-display">•••• •••• •••• ••••</div>
+              <div class="card-bottom">
+                <div>
+                  <div class="card-label-s">Card Holder</div>
+                  <div class="card-value-s" id="card-holder-display">YOUR NAME</div>
+                  <div class="card-label-s" style="margin-top:.6rem;">Expires</div>
+                  <div class="card-value-s" id="card-exp-display">MM / YY</div>
+                </div>
+                <div class="card-network">
+                  <div class="card-circle card-circle-1"></div>
+                  <div class="card-circle card-circle-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Number -->
+            <div class="field-group">
+              <label>Card Number</label>
+              <div class="input-wrap">
+                <i class="fa-regular fa-credit-card"></i>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric"/>
+                <span class="input-icon-right" id="card-type-icon"></span>
+              </div>
+            </div>
+
+            <!-- Name -->
+            <div class="field-group">
+              <label>Name on Card</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="card-holder" placeholder="As it appears on card"/>
+              </div>
+            </div>
+
+            <!-- Expiry & CVV -->
+            <div class="field-row">
+              <div class="field-group">
+                <label>Expiry Date</label>
+                <div class="input-wrap">
+                  <i class="fa-regular fa-calendar"></i>
+                  <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7"/>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>CVV</label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-lock"></i>
+                  <input type="text" id="card-cvv" placeholder="•••" maxlength="4" inputmode="numeric"/>
+                </div>
+              </div>
+            </div>
+
+            <!-- Save Card -->
+            <div style="display:flex;align-items:center;gap:.7rem;margin-top:.4rem;">
+              <input type="checkbox" id="save-card" style="width:auto;padding:0;border-radius:4px;width:16px;height:16px;cursor:pointer;" checked/>
+              <label for="save-card" style="text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--muted);cursor:pointer;">Securely save this card for future reservations</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── UPI PANEL ── -->
+        <div class="upi-panel" id="panel-upi">
+          <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-mobile-screen-button"></i> UPI Payment</div>
+            <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.4rem;">Select your preferred UPI app or enter your UPI ID directly.</p>
+            <div class="upi-apps">
+              <div class="upi-app" data-upi="gpay">
+                <div class="upi-app-icon">🪙</div>
+                <div class="upi-app-name">Google Pay</div>
+              </div>
+              <div class="upi-app" data-upi="phonepe">
+                <div class="upi-app-icon">💜</div>
+                <div class="upi-app-name">PhonePe</div>
+              </div>
+              <div class="upi-app" data-upi="paytm">
+                <div class="upi-app-icon">🔵</div>
+                <div class="upi-app-name">Paytm</div>
+              </div>
+              <div class="upi-app" data-upi="bhim">
+                <div class="upi-app-icon">🇮🇳</div>
+                <div class="upi-app-name">BHIM UPI</div>
+              </div>
+            </div>
+            <div class="field-group upi-id-field">
+              <label>Or Enter UPI ID</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-at"></i>
+                <input type="text" placeholder="yourname@upi"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── NET BANKING PANEL ── -->
+        <div class="netbank-panel" id="panel-netbank">
+          <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-building-columns"></i> Net Banking</div>
+            <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.4rem;">Select your bank to be redirected to their secure portal.</p>
+            <div class="bank-list">
+              <div class="bank-item" data-bank="sbi"><span class="bank-icon">🏦</span> State Bank of India</div>
+              <div class="bank-item" data-bank="hdfc"><span class="bank-icon">🏦</span> HDFC Bank</div>
+              <div class="bank-item" data-bank="icici"><span class="bank-icon">🏦</span> ICICI Bank</div>
+              <div class="bank-item" data-bank="axis"><span class="bank-icon">🏦</span> Axis Bank</div>
+              <div class="bank-item" data-bank="kotak"><span class="bank-icon">🏦</span> Kotak Mahindra</div>
+              <div class="bank-item" data-bank="pnb"><span class="bank-icon">🏦</span> Punjab National Bank</div>
+            </div>
+            <div class="field-group">
+              <label>Other Bank</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-building-columns"></i>
+                <select>
+                  <option value="">Select your bank</option>
+                  <option>Yes Bank</option>
+                  <option>Bank of Baroda</option>
+                  <option>Canara Bank</option>
+                  <option>Union Bank</option>
+                  <option>IndusInd Bank</option>
+                  <option>Federal Bank</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── WALLET PANEL ── -->
+        <div class="wallet-panel" id="panel-wallet">
+          <div class="form-card">
+            <div class="form-section-title"><i class="fa-solid fa-wallet"></i> Pay with Wallet</div>
+            <p style="font-size:.82rem;color:var(--muted);margin-bottom:1.4rem;">Choose your preferred wallet to complete the payment.</p>
+            <div class="wallet-list">
+              <div class="wallet-item" data-wallet="paytm">
+                <div class="wallet-icon">🔵</div>
+                <div class="wallet-name">Paytm Wallet</div>
+              </div>
+              <div class="wallet-item" data-wallet="amazon">
+                <div class="wallet-icon">🟡</div>
+                <div class="wallet-name">Amazon Pay</div>
+              </div>
+              <div class="wallet-item" data-wallet="mobikwik">
+                <div class="wallet-icon">🟣</div>
+                <div class="wallet-name">MobiKwik</div>
+              </div>
+              <div class="wallet-item" data-wallet="freecharge">
+                <div class="wallet-icon">🟢</div>
+                <div class="wallet-name">Freecharge</div>
+              </div>
+              <div class="wallet-item" data-wallet="airtel">
+                <div class="wallet-icon">🔴</div>
+                <div class="wallet-name">Airtel Money</div>
+              </div>
+              <div class="wallet-item" data-wallet="jio">
+                <div class="wallet-icon">🔷</div>
+                <div class="wallet-name">Jio Money</div>
+              </div>
+            </div>
+            <div class="field-group" style="margin-top:1.2rem;">
+              <label>Registered Mobile Number</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" placeholder="+91 00000 00000" inputmode="numeric"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Strip -->
+        <div class="security-strip">
+          <div class="sec-badge"><i class="fa-solid fa-lock"></i> 256-bit SSL</div>
+          <div class="sec-sep"></div>
+          <div class="sec-badge"><i class="fa-solid fa-shield-halved"></i> PCI DSS Secured</div>
+          <div class="sec-sep"></div>
+          <div class="sec-badge"><i class="fa-solid fa-rotate"></i> 3D Secure</div>
+          <div class="sec-sep"></div>
+          <div class="sec-badge" style="color:var(--muted)"><i class="fa-solid fa-indian-rupee-sign" style="color:var(--muted)"></i> RBI Compliant</div>
+        </div>
+
+        <!-- Pay Button -->
+        <button class="btn-pay" id="pay-btn">
+          <i class="fa-solid fa-lock"></i>
+          <span id="pay-btn-text">Pay ₹18,500 Securely</span>
+        </button>
+
+        <p style="text-align:center;font-size:.68rem;color:var(--dim);margin-top:1rem;line-height:1.6;">
+          By completing payment you agree to our <a href="#" style="color:var(--gold)">Terms of Service</a> and <a href="#" style="color:var(--gold)">Cancellation Policy</a>.
+        </p>
+      </div>
+
+      <!-- RIGHT: ORDER SUMMARY -->
+      <div class="payment-right">
+        <div class="summary-card">
+          <div class="summary-header">
+            <div class="summary-room-badge">Presidential Suite · Room 701</div>
+            <div class="summary-room-name">The Maharaja Grandeur Suite</div>
+            <div class="summary-dates">
+              <div class="summary-date">
+                <div class="summary-date-label">Check-In</div>
+                <div class="summary-date-val" id="checkin-display">20 Apr 2026</div>
+              </div>
+              <div class="summary-date">
+                <div class="summary-date-label">Check-Out</div>
+                <div class="summary-date-val" id="checkout-display">22 Apr 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="summary-body">
+
+            <!-- Guest -->
+            <div class="summary-guest-row">
+              <div class="guest-avatar">R</div>
+              <div>
+                <div class="guest-name-s">Ravi Sharma</div>
+                <div class="guest-info-s">2 Adults · 2 Nights</div>
+              </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="promo-row">
+              <div class="input-wrap" style="flex:1">
+                <i class="fa-solid fa-tag"></i>
+                <input type="text" id="promo-input" placeholder="Promo / Gift code" style="padding:.7rem 1rem .7rem 2.4rem;"/>
+              </div>
+              <button class="btn-promo" id="promo-btn">Apply</button>
+            </div>
+
+            <!-- Bill Breakdown -->
+            <div class="bill-rows">
+              <div class="bill-row">
+                <span class="bill-row-label">Room rate (₹18,500 × 2 nights)</span>
+                <span class="bill-row-val">₹37,000</span>
+              </div>
+              <div class="bill-row">
+                <span class="bill-row-label">Taxes & fees (18% GST)</span>
+                <span class="bill-row-val">₹6,660</span>
+              </div>
+              <div class="bill-row">
+                <span class="bill-row-label">Resort fee</span>
+                <span class="bill-row-val">₹500</span>
+              </div>
+              <div class="bill-row discount" id="discount-row" style="display:none;">
+                <span class="bill-row-label">Promo discount</span>
+                <span class="bill-row-val" id="discount-val">−₹0</span>
+              </div>
+            </div>
+
+            <div class="bill-total">
+              <div class="bill-total-label">Total Amount</div>
+              <div class="bill-total-val" id="total-display">₹44,160</div>
+            </div>
+
+            <!-- What's included -->
+            <div class="includes-row">
+              <div class="includes-title">Included in your stay</div>
+              <div class="includes-list">
+                <div class="inc-item"><i class="fa-solid fa-check"></i> Complimentary breakfast for 2</div>
+                <div class="inc-item"><i class="fa-solid fa-check"></i> Free airport transfer</div>
+                <div class="inc-item"><i class="fa-solid fa-check"></i> Spa access (1 session)</div>
+                <div class="inc-item"><i class="fa-solid fa-check"></i> Free cancellation till 48 hrs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end payment-grid -->
+  </div><!-- end payment-page -->
+
+  <!-- SUCCESS OVERLAY -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-box">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h2 class="success-title">Booking <em>Confirmed!</em></h2>
+      <p class="success-sub">Your reservation at Grandeur Hotel has been successfully made. A confirmation has been sent to your registered email.</p>
+      <div class="success-booking-id"><i class="fa-solid fa-hashtag"></i> Booking ID: <strong id="booking-id-display">GH-2026-XXXX</strong></div>
+      <div class="success-actions">
+        <button class="btn-success-primary" onclick="window.location.href='home.html'">Back to Home</button>
+        <button class="btn-success-sec" onclick="window.print()"><i class="fa-regular fa-file-lines" style="margin-right:.4rem"></i>Download Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Method Tabs ──
+    const tabs = document.querySelectorAll('.method-tab');
+    const panels = { card: 'panel-card', upi: 'panel-upi', netbank: 'panel-netbank', wallet: 'panel-wallet' };
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        Object.values(panels).forEach(pid => {
+          const el = document.getElementById(pid);
+          el.style.display = 'none';
+          el.className = el.className.replace(/(card-panel|upi-panel|netbank-panel|wallet-panel)/g, p => p);
+        });
+        const method = tab.dataset.method;
+        const panelId = panels[method];
+        const panel = document.getElementById(panelId);
+        panel.style.display = 'block';
+      });
+    });
+
+    // ── Card Number Formatting ──
+    const cardNumberInput = document.getElementById('card-number');
+    const cardNumberDisplay = document.getElementById('card-number-display');
+    cardNumberInput.addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').slice(0, 16);
+      this.value = val.replace(/(.{4})/g, '$1 ').trim();
+      const raw = val.padEnd(16, '•');
+      cardNumberDisplay.textContent = `${raw.slice(0,4)} ${raw.slice(4,8)} ${raw.slice(8,12)} ${raw.slice(12,16)}`;
+    });
+
+    // ── Card Holder Display ──
+    document.getElementById('card-holder').addEventListener('input', function() {
+      document.getElementById('card-holder-display').textContent = this.value.toUpperCase() || 'YOUR NAME';
+    });
+
+    // ── Expiry Formatting ──
+    document.getElementById('card-expiry').addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').slice(0, 4);
+      if (val.length >= 3) val = val.slice(0,2) + ' / ' + val.slice(2);
+      this.value = val;
+      document.getElementById('card-exp-display').textContent = this.value || 'MM / YY';
+    });
+
+    // ── CVV flip effect ──
+    document.getElementById('card-cvv').addEventListener('focus', () => {
+      document.getElementById('card-visual').style.transform = 'rotateY(180deg)';
+      document.getElementById('card-visual').style.opacity = '0.7';
+    });
+    document.getElementById('card-cvv').addEventListener('blur', () => {
+      document.getElementById('card-visual').style.transform = '';
+      document.getElementById('card-visual').style.opacity = '';
+    });
+
+    // ── UPI App selection ──
+    document.querySelectorAll('.upi-app').forEach(app => {
+      app.addEventListener('click', () => {
+        document.querySelectorAll('.upi-app').forEach(a => a.classList.remove('selected'));
+        app.classList.add('selected');
+      });
+    });
+
+    // ── Bank selection ──
+    document.querySelectorAll('.bank-item').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.bank-item').forEach(bi => bi.classList.remove('selected'));
+        b.classList.add('selected');
+      });
+    });
+
+    // ── Wallet selection ──
+    document.querySelectorAll('.wallet-item').forEach(w => {
+      w.addEventListener('click', () => {
+        document.querySelectorAll('.wallet-item').forEach(wi => wi.classList.remove('selected'));
+        w.classList.add('selected');
+      });
+    });
+
+    // ── Promo Code ──
+    const promoCodes = { 'GRAND10': 4416, 'WELCOME': 2000, 'LOYALTY': 3000 };
+    let appliedDiscount = 0;
+    document.getElementById('promo-btn').addEventListener('click', () => {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const discount = promoCodes[code];
+      if (discount) {
+        appliedDiscount = discount;
+        document.getElementById('discount-row').style.display = 'flex';
+        document.getElementById('discount-val').textContent = `−₹${discount.toLocaleString('en-IN')}`;
+        const total = 44160 - discount;
+        document.getElementById('total-display').textContent = `₹${total.toLocaleString('en-IN')}`;
+        document.getElementById('pay-btn-text').textContent = `Pay ₹${total.toLocaleString('en-IN')} Securely`;
+        document.getElementById('promo-input').style.borderColor = 'var(--green)';
+        showToast('Promo code applied! You saved ₹' + discount.toLocaleString('en-IN'));
+      } else {
+        document.getElementById('promo-input').style.borderColor = 'var(--red)';
+        showToast('Invalid promo code. Try GRAND10 for 10% off!', true);
+      }
+    });
+
+    function showToast(msg, isError = false) {
+      const t = document.createElement('div');
+      t.style.cssText = `
+        position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+        padding:.8rem 1.8rem; border-radius:10px; z-index:9998;
+        font-size:.82rem; font-weight:500;
+        background: ${isError ? 'rgba(224,112,112,.15)' : 'rgba(92,184,138,.15)'};
+        border: 1px solid ${isError ? 'rgba(224,112,112,.4)' : 'rgba(92,184,138,.4)'};
+        color: ${isError ? '#e07070' : '#5cb88a'};
+        backdrop-filter: blur(10px);
+        animation: fade-in .3s ease;
+        white-space: nowrap;
+      `;
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    // ── Pay Button ──
+    document.getElementById('pay-btn').addEventListener('click', () => {
+      const btn = document.getElementById('pay-btn');
+      btn.classList.add('loading');
+      document.getElementById('pay-btn-text').textContent = 'Processing…';
+      btn.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
+
+      setTimeout(() => {
+        const bookingId = 'GH-2026-' + Math.floor(Math.random() * 9000 + 1000);
+        document.getElementById('booking-id-display').textContent = bookingId;
+        document.getElementById('success-overlay').classList.add('show');
+      }, 2800);
+    });
+
+    // ── Date Params from URL ──
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('checkin')) document.getElementById('checkin-display').textContent = params.get('checkin');
+    if (params.get('checkout')) document.getElementById('checkout-display').textContent = params.get('checkout');
+    if (params.get('guest')) {
+      document.querySelector('.guest-name-s').textContent = params.get('guest');
+      document.querySelector('.guest-avatar').textContent = params.get('guest')[0].toUpperCase();
+    }
+    if (params.get('room')) document.querySelector('.summary-room-badge').textContent = params.get('room');
+  </script>
+</body>
+</html>
